@@ -1,0 +1,5 @@
+ :root{--primary-color: #FF4D24;--secondary-color: #110E10;--third-color: #9A9A9A;--body-bg-color: #110E10;--primary-color-rgb: 255,77,36;--secondary-color-rgb: 17,14,16;--third-color-rgb: 154,154,154;--body-bg-color-rgb: 17,14,16;--link-color: #FF4D24;--link-color-hover: #FF4D24;--link-color-active: #FF4D24;}
+ @media screen and (min-width: 1200px) {
+ } 
+/*# sourceURL=pxl-style-inline-css */ 
+#pxl-wapper #pxl-main{padding-top:0px;padding-bottom:0px;}

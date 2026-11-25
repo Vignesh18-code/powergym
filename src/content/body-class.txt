@@ -1,0 +1,1 @@
+home wp-singular page-template-default page page-id-131 wp-theme-hadkaur theme-hadkaur woocommerce-no-js   pxl-redux-page  body-default-font   heading-default-font   bd-px-header--transparent  woocommerce-layout-grid elementor-default elementor-kit-9 elementor-page elementor-page-131
