@@ -1,10 +1,11 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
+import {flushSync} from 'react-dom';
 import {styles} from './reference-styles';
 import bodyClass from './content/body-class.txt?raw';
 import App from './App';
-import 'swiper/css';
-import 'swiper/css/pagination';
+import {finishReferenceLoader} from './motion/referenceLoader';
+import './vendor/swiper-5.3.6.css';
 import overrides from './styles.css?url';
 
 const STYLE_TIMEOUT_MS = 8000;
@@ -64,4 +65,10 @@ document.head.appendChild(heroPreload);
 await Promise.all([...styles, overrides].map(loadStylesheet));
 await prepareDisplayFonts();
 document.body.classList.add(...bodyClass.trim().split(/\s+/));
-createRoot(document.getElementById('root')).render(<App/>);
+const root = createRoot(document.getElementById('root'));
+// Commit the page beneath the independently owned loader before starting its fade.
+flushSync(() => root.render(<App/>));
+const disposeLoader = finishReferenceLoader(document.getElementById('pxl-loadding'), {
+  maxLoadWait: STYLE_TIMEOUT_MS,
+});
+if (import.meta.hot) import.meta.hot.dispose(disposeLoader);

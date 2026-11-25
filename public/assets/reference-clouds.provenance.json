@@ -1,0 +1,31 @@
+{
+  "asset": "reference-clouds.png",
+  "originalScriptUrl": "https://demo.bravisthemes.com/hadkaur/wp-content/uploads/siteground-optimizer-assets/hadkaur-smoke.min.js?ver=1.0.0",
+  "originalScriptSha256": "49b801d2207a433779e6cc89ca8307b6b22aba2478b5ba9df48cebc83133406a",
+  "originalTextureUrl": "https://rawgit.com/marcobiedermann/playground/master/three.js/smoke-particles/dist/assets/images/clouds.png",
+  "originalTextureCheck": {
+    "checkedAtUtc": "2026-11-25T18:52:07Z",
+    "httpStatus": 404,
+    "curlExitCode": 56,
+    "finalUrl": "https://rawgit.com/marcobiedermann/playground/master/three.js/smoke-particles/dist/assets/images/clouds.png"
+  },
+  "recoveredTextureUrl": "https://raw.githubusercontent.com/marcobiedermann/playground/master/three.js/smoke-particles/dist/assets/images/clouds.png",
+  "recoveredTextureHttpStatus": 200,
+  "recoveryMethod": "Exact same named repository, branch, and file path, using GitHub's raw-content host instead of the defunct RawGit host. No image generation, rescaling, recoloring, or substitution.",
+  "sha256": "8808299af96cd7f1a9f4c59198275370ca7bad4869882e91b45027e563e646bf",
+  "bytes": 199503,
+  "width": 905,
+  "height": 780,
+  "format": "PNG, 8-bit grayscale with alpha",
+  "rendering": {
+    "canvasWidth": 1920,
+    "canvasHeight": 400,
+    "particleCount": 5,
+    "velocityRangePerFrame": [-0.7, 0.7],
+    "drawImageOffsetX": -128,
+    "drawImageOffsetY": -128,
+    "drawImageSize": "native 905x780",
+    "frameFill": "rgba(0, 0, 0, 0.5)",
+    "order": "advance all particles, reflect velocities at inclusive boundaries, fill canvas, draw all images, schedule next frame"
+  }
+}

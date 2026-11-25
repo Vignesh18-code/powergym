@@ -3,19 +3,8 @@ import parse, {domToReact,attributesToProps} from 'html-react-parser';
 import html from '../content/BmiCalculator.html?raw';
 import {renderWobble} from './ReferenceSection';
 import './BmiSelect.css';
+import BmiSelect from './BmiSelect';
 
-function BmiSelect({node, options}) {
- const [value, setValue] = useState('');
- const choices = node.children.filter(child => child.name === 'option');
- const selected = choices.find(option => option.attribs.value === value) || choices[0];
- const label = selected?.children.filter(child => child.type === 'text').map(child => child.data).join('') || '';
- return <div className="nice-select bmi-select">
-  <span className="current" aria-hidden="true">{label}</span>
-  <select {...attributesToProps(node.attribs)} value={value} onChange={event => setValue(event.target.value)}>
-   {domToReact(node.children, options)}
-  </select>
- </div>;
-}
 export default function BmiCalculator(){
  const [result,setResult]=useState(null);
  function calculate(e){

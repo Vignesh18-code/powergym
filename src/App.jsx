@@ -2,6 +2,7 @@ import {useCallback,useState} from 'react';
 import ReferenceSection from './components/ReferenceSection';
 import BmiCalculator from './components/BmiCalculator';
 import Overlay from './components/Overlay';
+import ReferenceToolbar from './components/ReferenceToolbar';
 import useMotion from './useMotion';
 import Header from './content/Header.html?raw';
 import Hero from './content/Hero.html?raw';
@@ -20,5 +21,5 @@ export default function App(){
  useMotion(setOverlay);
  return <><a className="skip-link" href="#main-content">Skip to content</a><div id="pxl-wapper"><ReferenceSection html={Header}/><main id="main-content" className="elementor elementor-131">
  <ReferenceSection html={Hero} id="home"/><ReferenceSection html={Services} id="services"/><ReferenceSection html={About} id="about"/><ReferenceSection html={ExerciseMarquee}/><ReferenceSection html={Features} id="features"/><BmiCalculator/><ReferenceSection html={Trainers} id="trainers"/><ReferenceSection html={Timetable} id="timetable"/><ReferenceSection html={Partners} id="partners"/><ReferenceSection html={Events} id="events"/><ReferenceSection html={News} id="news"/>
- </main><ReferenceSection html={Footer} id="contact"/><a href="#home" className="back-to-top" aria-label="Back to top">↑</a></div>{overlay&&<Overlay type={overlay} onClose={close}/>}</>;
+ </main><ReferenceSection html={Footer} id="contact"/><a href="#home" className="pxl-scroll-top" aria-label="Back to top"><i className="caseicon-long-arrow-right-three" aria-hidden="true"/></a></div><ReferenceToolbar/>{overlay&&<Overlay type={overlay} onClose={close}/>}</>;
 }

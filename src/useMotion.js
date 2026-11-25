@@ -1,25 +1,25 @@
 import { useEffect } from 'react';
-import Swiper from 'swiper';
-import { Pagination, Keyboard, A11y } from 'swiper/modules';
-import Lenis from 'lenis';
+import Swiper from './vendor/swiper-5.3.6';
+import {createReferenceSmoke} from './motion/referenceSmoke';
+import {setupReferenceCursor} from './motion/referenceCursor';
+import {swing, counterValue, parallaxValue} from './motion/referenceTiming';
+import {createReferenceReveal} from './motion/referenceReveal';
+import VanillaTilt from './vendor/vanilla-tilt.reference';
 
 export default function useMotion(setOverlay) {
   useEffect(() => {
     const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
     let reduced = motionPreference.matches;
     let disposed = false;
-    let lenis = null;
-    let overlayOpen = false;
-    const activeLetterAnimations = new Set();
-    const transitionTimers = new Map();
-    const tiltBounds = new Map();
+    const wobbleTimers = new Set();
+    let scrollAnimation = null;
+    let reveal = null;
+    let tiltInstances = [];
     let frameId = null;
-    let previousTime = null;
     let layoutPending = true;
     const cleanups = [];
     const activeCounters = new Map();
-    const visibleSmoke = new Set();
-    const pendingTilts = new Map();
+    const smokeLayers = new Map();
     const tiltElements = [...document.querySelectorAll('.pxl-image-tilt')];
     const outlineElements = [...document.querySelectorAll('.pxl-heading .pxl-item--svg-stroke')];
     const offsetElements = [...document.querySelectorAll('.pxl-section-offset-left > .elementor-widget-wrap')];
@@ -50,27 +50,20 @@ export default function useMotion(setOverlay) {
         const box = text.getBBox();
         return [{ svg, width: box.width, height: box.height }];
       }) : [];
-      const padding = layoutPending ? Math.max(15, (document.documentElement.clientWidth - 1300) / 2) : null;
+      const padding = layoutPending ? (window.innerWidth > 1200 ? `${Math.max(0, (document.documentElement.clientWidth - 1300) / 2)}px` : '') : null;
       const parallaxPositions = layoutPending ? parallaxItems.map(item => ({ item, top: item.element.parentElement.getBoundingClientRect().top + window.scrollY })) : [];
-      const tilts = [...pendingTilts].map(([element, point]) => {
-        if (!point) return { element, transform: '' };
-        const bounds = tiltBounds.get(element) || element.getBoundingClientRect();
-        if (!bounds.width || !bounds.height) return { element, transform: '' };
-        const x = Math.min(1, Math.max(0, (point.x - bounds.left) / bounds.width));
-        const y = Math.min(1, Math.max(0, (point.y - bounds.top) / bounds.height));
-        const maxTilt = Number(element.dataset.maxtilt) || 10;
-        const perspective = Number(element.dataset.perspectivetilt) || 1000;
-        return { element, transform: `perspective(${perspective}px) rotateX(${(y * maxTilt * 2 - maxTilt).toFixed(2)}deg) rotateY(${(maxTilt - x * maxTilt * 2).toFixed(2)}deg)` };
-      });
       parallaxPositions.forEach(({ item, top }) => { item.top = top; });
       outlines.forEach(({ svg, width, height }) => {
         svg.setAttribute('width', width);
         svg.setAttribute('height', height);
       });
-      if (padding !== null) offsetElements.forEach(element => { element.style.paddingLeft = `${padding}px`; });
-      tilts.forEach(({ element, transform }) => { element.style.transform = transform; });
+      if (layoutPending) {
+        const mobile = document.querySelector('#pxl-header-mobile');
+        const header = document.querySelector('#pxl-header-elementor');
+        if (header && mobile) header.style.minHeight = window.innerWidth < 1200 ? `${mobile.offsetHeight}px` : '';
+      }
+      if (padding !== null) offsetElements.forEach(element => { element.style.paddingLeft = padding; });
       layoutPending = false;
-      pendingTilts.clear();
     }
 
     function writeCounter(counter, value) {
@@ -79,40 +72,24 @@ export default function useMotion(setOverlay) {
       counter.text.nodeValue = String(value);
     }
 
-    function drawSmoke(layer, frameScale) {
-      const { context, particles } = layer;
-      context.clearRect(0, 0, 960, 400);
-      for (const particle of particles) {
-        particle.x += particle.vx * frameScale;
-        particle.y += particle.vy * frameScale;
-        if (particle.x < 0 || particle.x > 960) particle.vx *= -1;
-        if (particle.y < 0 || particle.y > 400) particle.vy *= -1;
-        const gradient = context.createRadialGradient(particle.x, particle.y, 0, particle.x, particle.y, particle.radius);
-        gradient.addColorStop(0, 'rgba(210,200,215,.035)');
-        gradient.addColorStop(1, 'rgba(210,200,215,0)');
-        context.fillStyle = gradient;
-        context.fillRect(particle.x - particle.radius, particle.y - particle.radius, particle.radius * 2, particle.radius * 2);
-      }
-    }
-
-    function updateParallax(delta) {
+    function updateParallax() {
       // Published reference: from=max(0, top-viewport), distance=viewport,
-      // smoothness=30, rounded up to three decimals. Normalize to 60 Hz.
+      // smoothness=30, rounded up to three decimals, one step per rendered frame.
       const scroll = window.scrollY;
       const viewport = window.innerHeight;
       parallaxItems.forEach(item => {
         const { element, settings } = item;
         if (reduced) { element.style.transform = ''; return; }
-        const from = settings['from-scroll'] ?? Math.max(0, item.top - viewport);
+        const from = (settings['from-scroll'] ?? Math.max(0, item.top - viewport)) | 0;
         const distance = Math.max(1, Number(settings.distance) || viewport);
-        const to = settings['to-scroll'] ?? from + distance;
+        const to = (settings['to-scroll'] ?? from + distance) | 0;
         const progress = Math.min(1, Math.max(0, (scroll - from) / Math.max(1, to - from)));
         const smoothness = Math.max(1, settings.smoothness ?? 30);
-        const factor = item.initialized ? 1 - Math.pow(1 - 1 / smoothness, delta / (1000 / 60)) : 1;
-        const nextY = (Number(settings.y) || 0) * progress;
+        const divisor = item.initialized ? smoothness : 1;
+        const nextY = ((Number(settings.y) || 0) | 0) * progress;
         const nextScale = 1 + ((Number(settings.scale) || 1) - 1) * progress;
-        item.y = Math.ceil((item.y + (nextY - item.y) * factor) * 1000) / 1000;
-        item.scale = Math.ceil((item.scale + (nextScale - item.scale) * factor) * 1000) / 1000;
+        item.y = parallaxValue(item.y, nextY, Number(settings.y) || 0, divisor);
+        item.scale = parallaxValue(item.scale, nextScale, Number(settings.scale) || 1, divisor);
         item.initialized = true;
         element.style.transform = `translate3d(0px, ${item.y}px, 0px) scale3d(${item.scale}, ${item.scale}, ${item.scale})`;
       });
@@ -121,19 +98,22 @@ export default function useMotion(setOverlay) {
     function tick(time) {
       frameId = null;
       if (disposed || document.hidden) return;
-      const delta = previousTime === null ? 0 : Math.min(time - previousTime, 100);
-      previousTime = time;
       flushLayout();
-      lenis?.raf(time);
-      updateParallax(delta);
+      updateParallax();
       for (const [element, counter] of activeCounters) {
-        counter.elapsed += delta;
+        counter.elapsed = Math.max(0, time - counter.startedAt);
         const progress = reduced ? 1 : Math.min(counter.elapsed / counter.duration, 1);
-        writeCounter(counter, Math.round(counter.start + (counter.end - counter.start) * (1 - (1 - progress) ** 3)));
+        writeCounter(counter, counterValue(counter.start, counter.end, progress));
         if (progress === 1) activeCounters.delete(element);
       }
-      if (!reduced) visibleSmoke.forEach(layer => drawSmoke(layer, delta / (1000 / 60)));
-      if (lenis || activeCounters.size || (!reduced && visibleSmoke.size)) requestFrame();
+      if (scrollAnimation) {
+        scrollAnimation.elapsed = Math.max(0, time - scrollAnimation.startedAt);
+        const progress = reduced ? 1 : Math.min(scrollAnimation.elapsed / 800, 1);
+        window.scrollTo(0, scrollAnimation.start * (1 - swing(progress)));
+        if (progress === 1) { document.documentElement.style.scrollBehavior = scrollAnimation.previousBehavior; scrollAnimation = null; }
+      }
+      if (!reduced) smokeLayers.forEach(layer => layer.update());
+      if (activeCounters.size || scrollAnimation || (!reduced && (parallaxItems.length || [...smokeLayers.values()].some(layer => layer.status === 'ready')))) requestFrame();
     }
 
     const swipers = [...document.querySelectorAll('.pxl-swiper-container')].flatMap(element => {
@@ -151,21 +131,29 @@ export default function useMotion(setOverlay) {
       const isServiceRow = Boolean(element.closest('.pxl-service-carousel1'));
       const isTeamRow = Boolean(element.closest('.pxl-team-layout1'));
       const measuredWidth = () => (isServiceRow && window.innerWidth < 1200) || (isTeamRow && window.innerWidth < 768)
-        ? Math.max(1, element.clientWidth - 30) : null;
+        ? Math.max(1, element.clientWidth - 30) : undefined;
       const instance = new Swiper(element, {
-        modules: [Pagination, Keyboard, A11y],
         wrapperClass: 'pxl-swiper-wrapper',
         slideClass: 'pxl-swiper-slide',
         width: measuredWidth(),
-        on: { beforeResize(instance) { instance.params.width = measuredWidth(); } },
+        on: { beforeResize() {
+          // Swiper 5 restores originalParams when crossing its smallest
+          // breakpoint. Update both copies so that resize cannot restore the
+          // width measured at mount.
+          this.params.width = this.originalParams.width = measuredWidth();
+        } },
+        direction: settings.slide_direction || 'horizontal',
+        effect: settings.slide_mode || 'slide',
+        slidesPerGroup: Number(settings.slides_to_scroll) || 1,
+        slidesPerColumn: Number(settings.slide_percolumn) || 1,
         watchSlidesProgress: true,
+        watchSlidesVisibility: true,
         speed: reduced ? 0 : speed,
         loop: settings.loop === 'true',
         slidesPerView: Number(settings.slides_to_show_xs) || 1,
         spaceBetween: 0,
-        grabCursor: true,
-        keyboard: { enabled: true, onlyInViewport: true },
-        pagination: pagination ? { el: pagination, clickable: true, modifierClass: 'pxl-swiper-pagination-', bulletClass: 'pxl-swiper-pagination-bullet', bulletActiveClass: 'swiper-pagination-bullet-active' } : { enabled: false },
+        autoplay: false,
+        pagination: pagination ? { el: pagination, clickable: true, modifierClass: 'pxl-swiper-pagination-', bulletClass: 'pxl-swiper-pagination-bullet', bulletActiveClass: 'swiper-pagination-bullet-active', type: settings.pagination_type || 'bullets' } : { enabled: false },
         breakpoints: {
           576: { slidesPerView: Number(settings.slides_to_show_sm) || 2 },
           768: { slidesPerView: Number(settings.slides_to_show_md) || 2 },
@@ -177,64 +165,44 @@ export default function useMotion(setOverlay) {
       return [{ instance, speed }];
     });
 
-    const revealObserver = new IntersectionObserver(entries => {
-      if (disposed) return;
-      entries.forEach(({ isIntersecting, target }) => {
-        if (!isIntersecting) return;
-        target.style.animationDelay = target.dataset.wowDelay || '0ms';
-        target.style.visibility = 'visible';
-        target.classList.add('animated');
-        revealObserver.unobserve(target);
-      });
-    }, { threshold: 0 });
     const revealElements = [...document.querySelectorAll('.wow')];
-    revealElements.forEach(element => {
-      element.style.visibility = reduced ? 'visible' : 'hidden';
-      if (element.dataset.wowDuration) element.style.animationDuration = element.dataset.wowDuration;
-      if (!reduced) revealObserver.observe(element);
-      on(element, 'animationend', event => {
-        if (event.target === element) element.classList.remove('animated');
-      });
-    });
-
     const counterObserver = new IntersectionObserver(entries => {
       if (disposed) return;
       entries.forEach(({ isIntersecting, target }) => {
         if (!isIntersecting) return;
         counterObserver.unobserve(target);
-        const end = Number(target.dataset.endnumber);
+        const end = Number(target.dataset.toValue || target.dataset.endnumber);
         if (!Number.isFinite(end)) return;
         const text = [...target.childNodes].find(node => node.nodeType === Node.TEXT_NODE);
         if (!text) return;
-        const counter = { text, start: Number(target.dataset.startnumber) || 1, end, elapsed: 0, duration: Number(target.dataset.duration) || 2000 };
+        const counter = { text, start: Number(target.dataset.fromValue) || parseInt(text.nodeValue, 10) || 0, end, elapsed: 0, startedAt: performance.now(), duration: Number(target.dataset.duration) || 2000 };
         if (reduced) writeCounter(counter, end);
         else { activeCounters.set(target, counter); requestFrame(); }
       });
-    }, { threshold: 0.5 });
+    }, { threshold: 0, rootMargin: `0px 0px -${window.innerHeight * .05}px 0px` });
     document.querySelectorAll('[data-endnumber]').forEach(element => counterObserver.observe(element));
 
+    function later(callback, delay) {
+      const id = setTimeout(() => { wobbleTimers.delete(id); if (!disposed) callback(); }, delay);
+      wobbleTimers.add(id);
+    }
     document.querySelectorAll('.pxl-wobble').forEach(element => {
       const letters = [...element.children].filter(child => child.classList.contains('letter'));
-      const animateLetters = () => {
-        if (reduced || !letters.length || element.classList.contains('animating')) return;
-        element.classList.add('animating');
-        const animations = letters.map((letter, index) => {
-          const animation = letter.animate([
-            { transform: 'scaleX(1)' },
-            { transform: 'scaleX(0)', offset: 0.5 },
-            { transform: 'scaleX(1)' },
-          ], { duration: 300, delay: index * 50, easing: 'ease' });
-          activeLetterAnimations.add(animation);
-          return animation;
-        });
-        Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
-          animations.forEach(animation => activeLetterAnimations.delete(animation));
-          if (!disposed) element.classList.remove('animating');
-        });
-      };
-      on(element, 'mouseenter', animateLetters);
+      const animationClass = element.dataset.animation || 'pxl-jump';
+      function animateLetters() {
+        if (reduced || element.classList.contains('animating') || element.classList.contains('mouseover')) return;
+        element.classList.add('animating', 'mouseover');
+        letters.forEach(letter => letter.classList.remove(animationClass));
+        // Restart the exact source CSS keyframes without replacing React nodes.
+        void element.offsetWidth;
+        later(() => element.classList.remove('animating'), (letters.length + 1) * 50);
+        letters.forEach((letter, index) => later(() => letter.classList.add(animationClass), index * 50));
+      }
+      on(element, 'mouseover', animateLetters);
+      on(element, 'mouseout', () => element.classList.remove('mouseover'));
       on(element, 'focusin', animateLetters);
-      cleanups.push(() => element.classList.remove('animating'));
+      on(element, 'focusout', () => element.classList.remove('mouseover'));
+      cleanups.push(() => { element.classList.remove('animating', 'mouseover'); letters.forEach(letter => letter.classList.remove(animationClass)); });
     });
     const scheduleLayout = () => { layoutPending = true; requestFrame(); };
     document.fonts.ready.then(() => { if (!disposed) scheduleLayout(); });
@@ -245,21 +213,27 @@ export default function useMotion(setOverlay) {
     const updateScrollState = () => {
       const fixed = window.scrollY > 100;
       document.body.classList.toggle('page-scrolled', fixed);
+      document.body.classList.add('pxl-header-sticky');
+      document.querySelector('.pxl-scroll-top')?.classList.toggle('pxl-on', window.scrollY > window.innerHeight);
       stickyHeaders.forEach(header => header.classList.toggle('pxl-header-fixed', fixed));
       mobileHeader?.classList.toggle('pxl-header-mobile-fixed', fixed);
     };
     on(window, 'scroll', updateScrollState, { passive: true });
     updateScrollState();
 
-    const destinations = ['home', 'timetable', 'services', 'about', 'news', 'contact'];
-    document.querySelectorAll('.pxl-menu-primary').forEach(menu => {
-      [...menu.children].forEach((item, index) => {
-        if (destinations[index]) item.querySelector('a')?.setAttribute('href', `#${destinations[index]}`);
-      });
-    });
+    document.querySelectorAll('.pxl-scroll-top').forEach(anchor => on(anchor, 'click', event => {
+      event.preventDefault();
+      if (reduced) { window.scrollTo(0, 0); return; }
+      scrollAnimation = {start: window.scrollY, elapsed: 0, startedAt: performance.now(), previousBehavior: document.documentElement.style.scrollBehavior};
+      document.documentElement.style.scrollBehavior = 'auto';
+      requestFrame();
+    }));
 
     const eventCards = [...document.querySelectorAll('.pxl-event-list .pxl-item--container')];
-    const activateEvent = element => eventCards.forEach(card => card.classList.toggle('is-popular', card === element));
+    const activateEvent = element => eventCards.forEach(card => {
+      card.classList.toggle('is-popular', card === element);
+      card.querySelectorAll('.btn-event').forEach(button => { button.style.display = card === element ? '' : 'none'; });
+    });
     eventCards.forEach(element => {
       element.tabIndex = 0;
       on(element, 'mouseenter', () => activateEvent(element));
@@ -276,19 +250,19 @@ export default function useMotion(setOverlay) {
         tables.forEach(table => { table.style.display = table.id === anchor.getAttribute('href') ? 'table' : 'none'; });
         document.querySelectorAll('.mptt-navigation-tabs li').forEach(item => item.classList.remove('active'));
         anchor.parentElement.classList.add('active');
-        lenis?.resize();
       });
     });
 
     document.querySelectorAll('.pxl-hidden-panel-button,.pxl-nav-mobile-button').forEach(element => {
       element.setAttribute('role', 'button');
-      element.setAttribute('aria-label', 'Open navigation');
+      const type = element.matches('.pxl-nav-mobile-button') ? 'menu-mobile' : 'menu-desktop';
+      element.setAttribute('aria-label', type === 'menu-mobile' ? 'Open navigation' : 'Open contact panel');
       element.tabIndex = 0;
-      on(element, 'click', () => setOverlay('menu'));
+      on(element, 'click', () => setOverlay(type));
       on(element, 'keydown', event => {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
-          setOverlay('menu');
+          setOverlay(type);
         }
       });
     });
@@ -296,101 +270,47 @@ export default function useMotion(setOverlay) {
       on(anchor, 'click', event => { event.preventDefault(); setOverlay('video'); });
     });
 
-    tiltElements.forEach(element => {
-      const initialTransition = element.style.transition;
-      const transition = () => {
-        clearTimeout(transitionTimers.get(element));
-        element.style.transition = `${Number(element.dataset.speedtilt) || 400}ms cubic-bezier(.03,.98,.52,.99)`;
-        transitionTimers.set(element, setTimeout(() => {
-          transitionTimers.delete(element);
-          if (!disposed) element.style.transition = 'none';
-        }, Number(element.dataset.speedtilt) || 400));
-      };
-      on(element, 'pointerenter', event => {
-        if (reduced || event.pointerType === 'touch') return;
-        const bounds = element.getBoundingClientRect();
-        tiltBounds.set(element, { left: bounds.left, top: bounds.top, width: element.offsetWidth, height: element.offsetHeight });
-        transition();
-      });
-      cleanups.push(() => { element.style.transition = initialTransition; });
-      on(element, 'pointermove', event => {
-        if (reduced || event.pointerType === 'touch') return;
-        pendingTilts.set(element, { x: event.clientX, y: event.clientY });
-        requestFrame();
-      }, { passive: true });
-      on(element, 'pointerleave', () => { if (!reduced) transition(); tiltBounds.delete(element); pendingTilts.set(element, null); requestFrame(); });
-    });
-
-    // The same subtle smoke is drawn only while its section is onscreen. The
-    // delta multiplier preserves 60 Hz motion speed on 120/144 Hz displays.
-    const smokeLayers = new Map();
     document.querySelectorAll('.smoke-canvas').forEach(canvas => {
-      const context = canvas.getContext('2d');
-      if (!context) return;
-      canvas.width = 960;
-      canvas.height = 400;
-      smokeLayers.set(canvas, {
-        context,
-        particles: Array.from({ length: 5 }, () => ({
-          x: Math.random() * 960,
-          y: Math.random() * 400,
-          vx: (Math.random() - 0.5) * 0.4,
-          vy: (Math.random() - 0.5) * 0.15,
-          radius: 130 + Math.random() * 140,
-        })),
+      const layer = createReferenceSmoke(canvas);
+      smokeLayers.set(canvas, layer);
+      layer.ready.then(({status, error}) => {
+        if (disposed) return;
+        if (error) console.error(error);
+        if (status === 'ready') requestFrame();
       });
     });
-    const smokeObserver = new IntersectionObserver(entries => {
-      if (disposed) return;
-      entries.forEach(({ target, isIntersecting }) => {
-        const layer = smokeLayers.get(target);
-        if (isIntersecting) visibleSmoke.add(layer);
-        else visibleSmoke.delete(layer);
-      });
-      if (!reduced && visibleSmoke.size) requestFrame();
-    });
-    smokeLayers.forEach((_, canvas) => smokeObserver.observe(canvas));
+    cleanups.push(setupReferenceCursor());
 
     function updateMotionPreference() {
       reduced = motionPreference.matches;
-      lenis?.destroy();
-      lenis = reduced ? null : new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -85 } });
-      if (overlayOpen || document.hidden) lenis?.stop();
       swipers.forEach(({ instance, speed }) => { instance.params.speed = reduced ? 0 : speed; });
+      reveal?.destroy();
+      reveal = null;
+      tiltInstances.forEach(instance => instance.destroy());
+      tiltInstances = [];
+      if (!reduced) {
+        reveal = createReferenceReveal();
+        tiltInstances = tiltElements.map(element => {
+          element.closest('.elementor-top-section')?.classList.add('pxl-image-tilt-active');
+          return new VanillaTilt(element, {max: Number(element.dataset.maxtilt) || 10, speed: Number(element.dataset.speedtilt) || 400, perspective: Number(element.dataset.perspectivetilt) || 1000});
+        });
+      }
       if (reduced) {
-        activeLetterAnimations.forEach(animation => animation.cancel());
-        activeLetterAnimations.clear();
-        revealObserver.disconnect();
+        wobbleTimers.forEach(clearTimeout);
+        wobbleTimers.clear();
         revealElements.forEach(element => { element.style.visibility = 'visible'; });
         activeCounters.forEach(counter => writeCounter(counter, counter.end));
         activeCounters.clear();
         tiltElements.forEach(element => { element.style.transform = ''; });
-        pendingTilts.clear();
-        smokeLayers.forEach(({ context }) => context.clearRect(0, 0, 960, 400));
       }
-      previousTime = null;
       requestFrame();
     }
     on(motionPreference, 'change', updateMotionPreference);
-    on(window, 'hadkaur:overlaychange', event => {
-      overlayOpen = Boolean(event.detail?.open);
-      if (overlayOpen) lenis?.stop();
-      else if (!document.hidden) lenis?.start();
-      swipers.forEach(({ instance }) => {
-        if (overlayOpen) instance.keyboard?.disable();
-        else instance.keyboard?.enable();
-      });
-    });
     on(document, 'visibilitychange', () => {
-      previousTime = null;
       if (document.hidden) {
         if (frameId !== null) cancelAnimationFrame(frameId);
         frameId = null;
-        lenis?.stop();
-        activeLetterAnimations.forEach(animation => animation.pause());
       } else {
-        activeLetterAnimations.forEach(animation => animation.play());
-        if (!overlayOpen) lenis?.start();
         scheduleLayout();
       }
     });
@@ -399,18 +319,15 @@ export default function useMotion(setOverlay) {
     return () => {
       disposed = true;
       if (frameId !== null) cancelAnimationFrame(frameId);
-      lenis?.destroy();
-      revealObserver.disconnect();
+      reveal?.destroy();
+      tiltInstances.forEach(instance => instance.destroy());
       counterObserver.disconnect();
-      smokeObserver.disconnect();
       activeCounters.clear();
-      visibleSmoke.clear();
-      pendingTilts.clear();
-      activeLetterAnimations.forEach(animation => animation.cancel());
-      activeLetterAnimations.clear();
-      transitionTimers.forEach(timer => clearTimeout(timer));
-      transitionTimers.clear();
-      tiltBounds.clear();
+      smokeLayers.forEach(layer => layer.cleanup());
+      smokeLayers.clear();
+      wobbleTimers.forEach(clearTimeout);
+      wobbleTimers.clear();
+      if (scrollAnimation) document.documentElement.style.scrollBehavior = scrollAnimation.previousBehavior;
       cleanups.forEach(cleanup => cleanup());
       swipers.forEach(({ instance }) => { if (!instance.destroyed) instance.destroy(true, true); });
       tiltElements.forEach(element => { element.style.transform = ''; });

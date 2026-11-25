@@ -1,5 +1,5 @@
 /* Deliberately narrow overrides: the locally bundled reference styles own the design. */
-html{scroll-padding-top:90px}body{margin:0;background:#110e10;color:#fff}#root{overflow:clip;min-height:100vh}
+html{scroll-padding-top:90px}body{margin:0;background:#110e10;color:#9a9a9a}#root{overflow:clip;min-height:100vh}
 .reference-section{scroll-margin-top:90px;width:100%}
 .elementor-section.elementor-section-stretched{width:100%;left:0}
 .skip-link{position:fixed;left:20px;top:-80px;z-index:9999;padding:12px 20px;background:#ff4d24;color:white}
@@ -9,8 +9,7 @@ html{scroll-padding-top:90px}body{margin:0;background:#110e10;color:#fff}#root{o
 .pxl-swiper-slide{flex-shrink:0}
 .pxl-image-tilt{will-change:transform}
 .smoke-canvas{pointer-events:none}
-.back-to-top{position:fixed;right:40px;bottom:40px;z-index:90;width:40px;height:40px;display:grid;place-items:center;background:#ff4d24;color:#fff;font-size:25px;opacity:0;pointer-events:none;transform:translateY(15px);transition:.3s}
-.page-scrolled .back-to-top{opacity:1;pointer-events:auto;transform:none}
+
 .calculator-result{display:none;margin-top:30px;padding:28px;background:#171315;border:1px solid #ff4d24;color:#ddd;width:100%;text-align:left}
 .calculator-result.shown{display:block}
 .calculator-result strong{color:#ff4d24}
@@ -19,38 +18,21 @@ html{scroll-padding-top:90px}body{margin:0;background:#110e10;color:#fff}#root{o
 .pxl-bmi-bmr .left-content{width:100%}
 .pxl-bmi-bmr option{background:#171315}
 .pxl-bmi-bmr input::placeholder{color:transparent}
-.site-dialog{position:fixed;inset:0;border:0;padding:0;background:#110e10;color:#fff;max-width:calc(100vw - 40px);max-height:90vh;overflow:auto}
-.site-dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(7px)}
-.site-dialog.video{width:1000px;aspect-ratio:16/9;overflow:visible}
-.site-dialog iframe{width:100%;height:100%;border:0}
-.dialog-close{position:absolute;right:12px;top:8px;z-index:5;border:none;background:#ff4d24;color:white;font-size:32px;width:42px;height:42px;line-height:1;cursor:pointer}
-.site-dialog.menu{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:460px;animation:panel-in .4s ease}
-.menu-panel{padding:70px 45px}
-.menu-panel>img{width:230px;margin-bottom:30px}
-.menu-panel p{color:#aaa;font-size:16px}
-.menu-panel nav{display:grid;margin:30px 0}
-.menu-panel nav a{font-family:'plateia bold';font-size:18px;padding:10px 0;color:white}
-.menu-panel nav a:hover{color:#ff4d24}
 .mptt-shortcode-wrapper{overflow-x:auto}
 .mptt-shortcode-table{min-width:820px}
 .pxl-event-list .pxl-item--container{cursor:pointer}
 .pxl-event-list .pxl-item--container:focus-visible{outline:2px solid #ff4d24;outline-offset:4px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ff4d24;outline-offset:4px}
 .pxl-heading .pxl-item--svg-stroke{overflow:visible}
-@keyframes panel-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
-@media(max-width:1199px){.back-to-top{right:20px;bottom:20px}
-.pxl-header-mobile-search{display:none}}
-@media(max-width:767px){.site-dialog.menu{width:90vw}
-.menu-panel{padding:65px 25px}
-.mptt-shortcode-table{min-width:820px}
-.calculator-result{padding:20px}
-.site-dialog.video{max-width:94vw}
-.pxl-bmi-bmr select{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 .wow{visibility:visible!important}}
 .pxl-heading .pxl-item--svg-stroke{max-width:100%}
-.site-dialog .dialog-close{padding:0;min-width:42px}
 .pxl-text-slip .pxl-item--inner{will-change:transform}
 
 :root{--swiper-theme-color:#ff4d24}
 
 .pxl-team-layout1 .pxl-item--position{font-family:Montserrat,sans-serif;font-size:14px;font-weight:400;letter-spacing:.42px}
+
+/* Reproduce Elementor's full-width footer section stretch without its runtime. */
+#pxl-footer-elementor > .footer-elementor-inner > .container{width:100%;max-width:none;padding:0}
+#pxl-footer-elementor > .footer-elementor-inner > .container > .row{margin:0}
+#pxl-footer-elementor > .footer-elementor-inner > .container > .row > .col-12{padding:0}

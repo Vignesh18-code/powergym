@@ -1,0 +1,27 @@
+[
+  {
+    "file": "referenceParallax.original.js",
+    "url": "https://demo.bravisthemes.com/hadkaur/wp-content/uploads/siteground-optimizer-assets/pxl-parallax-scroll.min.js?ver=1.0.0",
+    "sha256": "6f9f8b54f6326378cc42d2db2aba579b8b08b929c146e99c9e0e67ec527f1439"
+  },
+  {
+    "file": "referenceNumerator.original.js",
+    "url": "https://demo.bravisthemes.com/hadkaur/wp-content/plugins/elementor/assets/lib/jquery-numerator/jquery-numerator.min.js?ver=0.2.1",
+    "sha256": "9aa9bb8be2b834059533ce5de7eed3a662ad3d3e70643bbe5f75265075e9bd28"
+  },
+  {
+    "file": "referenceJquery.original.js",
+    "url": "https://demo.bravisthemes.com/hadkaur/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+    "sha256": "cb6f2d32c49d1c2b25e9ffc9aaafa3f83075346c01bcd4ae6eb187392a4292cf"
+  },
+  {
+    "file": "referenceMain.original.js",
+    "url": "https://demo.bravisthemes.com/hadkaur/wp-content/uploads/siteground-optimizer-assets/pxl-main.min.js?ver=1.0.0",
+    "sha256": "1d8850441284a40af351a06bb908a6213731d6217386bfd3e4205e0a0b3e3834"
+  },
+  {
+    "file": "../../public/assets/d4662fe1-pxl-style.min.css",
+    "url": "https://demo.bravisthemes.com/hadkaur/wp-content/themes/hadkaur/assets/css/pxl-style.min.css?ver=1.0.0",
+    "sha256": "b695265a5774e686677792a07a1baaab6db9f07e82fdbb128ecb9286c4a395a3"
+  }
+]
