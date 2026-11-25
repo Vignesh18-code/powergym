@@ -37,7 +37,7 @@ function clean(html){
  });
  return q.html();
 }
-let header=$('#pxl-header-elementor').clone();header.find('.pxl-header-elementor-sticky,.pxl-header-mobile,.pxl-hidden-template').remove();
+let header=$('#pxl-header-elementor').clone();header.find('.pxl-header-mobile,.pxl-hidden-template').remove();
 // The desktop header is retained; the responsive navigation is rendered by React.
 await fs.writeFile('src/content/Header.html',clean($.html(header)));
 await fs.writeFile('src/content/Footer.html',clean($.html($('#pxl-footer-elementor'))));

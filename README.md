@@ -25,4 +25,6 @@ The homepage keeps the reference's demo copy, people, dates, contact details, an
 
 ## Verification
 
-Production build; visual comparison in Chrome at desktop width; 390px mobile layout and navigation; local image-load and overflow checks; calculator inputs/result; section navigation and carousel visibility. Motion is recreated with the listed libraries; absolute pixel identity across every browser or device is not guaranteed.
+Run `npm test` for the five motion lifecycle regressions and `npm run build` for the production bundle.
+
+The latest browser audit compares the reference at 1440px, 1024px, and 390px, with matching measured heights and heading boxes for all 16 retained content rows. See [the visual audit](docs/visual-audit.md) for corrected differences, interaction checks, animation timings, and verification limits. Motion is recreated with the listed libraries; absolute pixel or frame identity across every browser or device is not guaranteed.

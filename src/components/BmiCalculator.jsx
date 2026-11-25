@@ -1,6 +1,21 @@
 import {useState} from 'react';
 import parse, {domToReact,attributesToProps} from 'html-react-parser';
 import html from '../content/BmiCalculator.html?raw';
+import {renderWobble} from './ReferenceSection';
+import './BmiSelect.css';
+
+function BmiSelect({node, options}) {
+ const [value, setValue] = useState('');
+ const choices = node.children.filter(child => child.name === 'option');
+ const selected = choices.find(option => option.attribs.value === value) || choices[0];
+ const label = selected?.children.filter(child => child.type === 'text').map(child => child.data).join('') || '';
+ return <div className="nice-select bmi-select">
+  <span className="current" aria-hidden="true">{label}</span>
+  <select {...attributesToProps(node.attribs)} value={value} onChange={event => setValue(event.target.value)}>
+   {domToReact(node.children, options)}
+  </select>
+ </div>;
+}
 export default function BmiCalculator(){
  const [result,setResult]=useState(null);
  function calculate(e){
@@ -15,6 +30,9 @@ export default function BmiCalculator(){
   setResult({bmi:bmi.toFixed(1),bmr:Math.round(bmr),tdee:Math.round(tdee),total:Math.round(total),protein:Math.round(total*.3/4),fat:Math.round(total*.25/9),carbs:Math.round(total*.45/4)});
  }
  const options={replace(node){
+  const wobble = renderWobble(node);
+  if (wobble) return wobble;
+  if (node.name === 'select') return <BmiSelect node={node} options={options}/>;
   if(node.name==='form')return <form {...attributesToProps(node.attribs)} onSubmit={calculate}>{domToReact(node.children,options)}</form>;
   if(node.attribs?.class?.includes('result-wrap'))return <div {...attributesToProps(node.attribs)} style={{display:result?'block':'none'}} role="status" aria-live="polite">{result&&domToReact(node.children,options)}</div>;
   if(node.attribs?.class?.includes('r-item')){const key=node.attribs.class.split(' ').find(c=>c!=='r-item')?.replace('r-','');return <span className={node.attribs.class}>{result?.[key]}</span>;}

@@ -6,7 +6,62 @@ import App from './App';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import overrides from './styles.css?url';
-// Retain the reference stylesheet order, so responsive typography and layout match.
-await Promise.all([...styles,overrides].map(href=>new Promise(resolve=>{const link=document.createElement('link');link.rel='stylesheet';link.href=href;link.onload=resolve;link.onerror=resolve;document.head.appendChild(link);}))); 
-document.body.className=bodyClass;
+
+const STYLE_TIMEOUT_MS = 8000;
+const FONT_TIMEOUT_MS = 2000;
+
+function loadStylesheet(href) {
+  return new Promise(resolve => {
+    const link = document.createElement('link');
+    let settled = false;
+    const finish = status => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      link.onload = null;
+      link.onerror = null;
+      if (status !== 'loaded') console.warn(`Stylesheet ${status}: ${href}`);
+      resolve();
+    };
+    const timer = setTimeout(() => finish('timed out'), STYLE_TIMEOUT_MS);
+    link.rel = 'stylesheet';
+    link.href = href;
+    link.onload = () => finish('loaded');
+    link.onerror = () => finish('failed');
+    document.head.appendChild(link);
+  });
+}
+
+async function prepareDisplayFonts() {
+  if (!document.fonts) return;
+  let timeout;
+  try {
+    await Promise.race([
+      Promise.all([
+        document.fonts.load('400 90px "plateia bold"'),
+        document.fonts.load('400 16px Montserrat'),
+        document.fonts.load('500 13px Montserrat'),
+      ]),
+      new Promise(resolve => { timeout = setTimeout(resolve, FONT_TIMEOUT_MS); }),
+    ]);
+  } catch (error) {
+    // A font failure must never leave the entire application blank.
+    console.warn('Display fonts are unavailable; using fallback fonts.', error);
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+// Start the main cutout image request before parsing and mounting the full page.
+const heroPreload = document.createElement('link');
+heroPreload.rel = 'preload';
+heroPreload.as = 'image';
+heroPreload.href = '/assets/ba3a9f04-ccv-1.png';
+heroPreload.fetchPriority = 'high';
+document.head.appendChild(heroPreload);
+
+// Append synchronously in source order: CSS request completion must not change the cascade.
+await Promise.all([...styles, overrides].map(loadStylesheet));
+await prepareDisplayFonts();
+document.body.classList.add(...bodyClass.trim().split(/\s+/));
 createRoot(document.getElementById('root')).render(<App/>);

@@ -1,0 +1,13 @@
+/* Announce a single readable label without changing animated character geometry. */
+.pxl-wobble .wobble-accessible-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
