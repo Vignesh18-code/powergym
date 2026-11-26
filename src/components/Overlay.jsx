@@ -15,6 +15,7 @@ export default function Overlay({type, onClose}) {
   const closeTimer = useRef(null);
   const submenuAnimations = useRef(new Map());
   const [active, setActive] = useState(false);
+  const [searchMessage, setSearchMessage] = useState('');
   const isVideo = type === 'video';
   const isMobile = type === 'menu-mobile' || (type === 'menu' && window.matchMedia('(max-width:1199px)').matches);
 
@@ -138,21 +139,36 @@ export default function Overlay({type, onClose}) {
     }
   }
 
+  function onSearch(event) {
+    event.preventDefault();
+    const query = new FormData(event.target).get('s')?.toString().trim().toLowerCase();
+    if (!query) return;
+    const match = [...document.querySelectorAll('main .reference-section[id]')]
+      .find(section => section.textContent.toLowerCase().includes(query));
+    if (!match) {
+      setSearchMessage('No matching section. Try membership, training or contact.');
+      return;
+    }
+    setSearchMessage('');
+    requestClose();
+    match.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'});
+  }
+
   if (isVideo) {
-    return <dialog ref={dialog} className={`header-dialog video-dialog mfp-wrap mfp-auto-cursor mfp-fade ${active ? 'mfp-ready' : 'mfp-removing'}`} aria-label="Hadkaur training video" data-lenis-prevent="" onClick={onPanelClick}>
+    return <dialog ref={dialog} className={`header-dialog video-dialog mfp-wrap mfp-auto-cursor mfp-fade ${active ? 'mfp-ready' : 'mfp-removing'}`} aria-label="Training video" data-lenis-prevent="" onClick={onPanelClick}>
       <div className="mfp-container mfp-s-ready mfp-iframe-holder" onClick={event => { if (event.target === event.currentTarget) requestClose(); }}>
         <div className="mfp-content"><div className="mfp-iframe-scaler">
           <button type="button" className="mfp-close" aria-label="Close video" data-close-panel="">×</button>
-          <iframe className="mfp-iframe" title="Hadkaur training video" src="https://www.youtube-nocookie.com/embed/SF4aHwxHtZ0?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+          <iframe className="mfp-iframe" title="Training video" src="https://www.youtube-nocookie.com/embed/SF4aHwxHtZ0?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
         </div></div>
       </div>
     </dialog>;
   }
 
   if (isMobile) {
-    const content = <dialog ref={dialog} className={`header-dialog mobile-menu-dialog ${active ? 'active' : ''}`} aria-label="Site navigation" data-lenis-prevent="" onClick={onPanelClick}>
+    const content = <dialog ref={dialog} className={`header-dialog mobile-menu-dialog ${active ? 'active' : ''}`} aria-label="Site navigation" data-lenis-prevent="" onClick={onPanelClick} onSubmit={onSearch}>
       {domToReact(mobileContent, {replace: node => {
-        if (node.attribs?.class === 'pxl-header-menu') return <div className={`pxl-header-menu ${active ? 'active' : ''}`} inert={!active}>{domToReact(node.children)}</div>;
+        if (node.attribs?.class === 'pxl-header-menu') return <div className={`pxl-header-menu ${active ? 'active' : ''}`} inert={!active}>{domToReact(node.children)}{searchMessage && <p role="status" className="menu-search-status">{searchMessage}</p>}</div>;
       }})}
       <div className="pxl-header-menu-backdrop" aria-hidden="true" />
     </dialog>;
@@ -160,7 +176,7 @@ export default function Overlay({type, onClose}) {
     return createPortal(content, document.getElementById('pxl-header-mobile'));
   }
 
-  return createPortal(<dialog ref={dialog} id="pxl-hidden-panel-popup" className={`header-dialog pxl-popup-wrap ${active ? 'active' : ''}`} aria-label="Hadkaur contact panel" data-lenis-prevent="" onClick={onPanelClick}>
+  return createPortal(<dialog ref={dialog} id="pxl-hidden-panel-popup" className={`header-dialog pxl-popup-wrap ${active ? 'active' : ''}`} aria-label="Power Gym contact panel" data-lenis-prevent="" onClick={onPanelClick}>
     {domToReact(desktopContent)}
   </dialog>, document.getElementById('pxl-wapper'));
 }

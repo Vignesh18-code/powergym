@@ -1,6 +1,6 @@
-# Hadkaur Fitness — React + Vite
+# Power Gym Karama — React + Vite
 
-Full homepage recreation of https://demo.bravisthemes.com/hadkaur/, excluding **Pricing Plans** and **Client Testimonials / Reviews** as requested.
+Power Gym content and branding in the existing Hadkaur-derived homepage design. The original excluded pricing and testimonial sections remain excluded; the separately requested Home 3 membership and onboarding sections are retained.
 
 The Contact section and Instagram strip from [Home 2](https://demo.bravisthemes.com/hadkaur/home-2/) follow News, immediately before the existing single footer. Contact is part of this homepage, not a separate page.
 
@@ -26,13 +26,17 @@ Vite serves http://127.0.0.1:5173. `npm run build` produces the static site in `
 - `src/components/BmiSelect.jsx` renders the reference-style dropdown with its original classes and CSS animation. `src/components/Overlay.jsx` renders the reference navigation panels.
 - `src/content/Contact.html` and `src/content/Instagram.html` contain the added Home 2 sections. Their scoped reference styles are in `public/assets/595650c3-home2-contact-instagram.css`; form adjustments are in `src/components/ContactForm.css`.
 - `src/components/ContactForm.jsx` owns accessible field labels, browser validation, and the email-app handoff. Change `contactRecipient` in `src/contact.js` to configure its recipient, currently `vignesh.teach01@gmail.com`. Submission opens a populated `mailto:` draft; the visitor must send it in their email app. There is no automatic server delivery, and no test email was sent.
-- Instagram links retain the source's `#` destinations. Replace them in `src/content/Instagram.html` when a real account is available.
+- Instagram links open the official `@powergymae` account. Phone, map, email, WhatsApp and social links use published Power Gym details.
 
-The homepage keeps the reference's demo copy, people, dates, contact details, and branding. Replace these before using this as the public site for a different business. Supporting article, service, trainer, and class links open the original reference detail pages in a new tab; those pages are not part of this homepage build. YouTube playback requires an internet connection; local images, fonts, and styles do not.
+Content and branding come from https://powergymuae.com/ and its About, Team, Classes and Contact pages. Dr Jaison Paulson appears in the original team-card design. Portraits, the original Power Gym logo and gym photography are stored in `public/assets/powergym/`; the asset manifest records their source URLs. Decorative hero and cutout imagery remain in their original frames.
+
+Membership cards use enquiries instead of invented prices. The existing timetable design displays published opening hours and directs visitors to request the current class schedule. Update `Membership.html` and `Timetable.html` when confirmed prices and sessions are available. The onboarding section replaces outdated demo events. Articles link to the existing Power Gym site. The mobile menu search searches this homepage locally.
+
+See [the content migration audit](docs/powergym-content-audit.md) for verification and remaining content decisions.
 
 ## Verification
 
-Run `npm test` for the 31 source-differential, lifecycle, responsive-resize, vendor-safety, and contact/Instagram tests; all 31 passed in the latest run. Run `npm run build` for the production bundle.
+Run `npm test` for source-differential animation, lifecycle, responsive-resize, vendor-safety, contact/Instagram and production-content checks. Run `npm run build` for the production bundle.
 
 The latest browser audit compares 133 retained Elementor nodes at desktop and mobile sizes, including relative geometry and computed styles. It also measures the scrolling header, desktop panel, mobile navigation, and toolbar. Deterministic tests execute the original downloaded scripts alongside the replacements and compare smoke drawing commands, parallax frames, counter values, easing samples, and cursor states.
 

@@ -56,10 +56,10 @@ function fieldContract($, root, { placeholders = false } = {}) {
   }).get();
 }
 
-test('contact renders the source headings, copy, field order, dimensions, and initial field text', async () => {
+test('contact retains source headings and form geometry with Power Gym copy', async () => {
   const rendered = await renderedContact();
   const actual = rendered('section[data-id="6a166e7"]');
-  for (const selector of ['.pxl-item--title', '.pxl-item-text--svg-stroke', '.pxl-text-editor p']) {
+  for (const selector of ['.pxl-item--title', '.pxl-item-text--svg-stroke']) {
     assert.deepEqual(
       actual.find(selector).map((_, element) => normalizeText(rendered(element).text())).get(),
       sourceContact.find(selector).map((_, element) => normalizeText(source(element).text())).get(),
@@ -81,7 +81,7 @@ test('contact renders the source headings, copy, field order, dimensions, and in
   assert.equal(button.attr('data-animation'), sourceContact.find('button[type="submit"]').attr('data-animation'));
 });
 
-test('Instagram preserves every source image and overlay in the original order', () => {
+test('Instagram preserves source image frames, overlays and motion with Power Gym photography', () => {
   const actual = load(instagramHTML);
   const assets = new Map(JSON.parse(read('./asset-manifest.json')).map(asset => [asset.file, asset.url]));
   const slides = ($, root, local) => root.find('.pxl-swiper-slide').map((_, element) => {
@@ -90,15 +90,13 @@ test('Instagram preserves every source image and overlay in the original order',
     const src = image.attr('src');
     if (local) assert.ok(assets.has(src), `missing source mapping for ${src}`);
     return {
-      src: local ? assets.get(src) : src,
       width: image.attr('width'), height: image.attr('height'),
-      alt: image.attr('alt'), title: image.attr('title'),
       subtitle: normalizeText(slide.find('.pxl-content-subtitle').text()),
-      titleText: normalizeText(slide.find('.pxl-content-title').text()),
       icon: slide.find('.pxl-content-icon i').attr('class'),
-      imageLink: slide.find('.pxl-item--inner > a').attr('href'),
     };
   }).get();
+  assert.match(actual('section').text(), /@powergymae/);
+  actual('.pxl-item--inner > a').each((_, link) => assert.equal(actual(link).attr('href'), 'https://www.instagram.com/powergymae/'));
   assert.deepEqual(slides(actual, actual('section'), true), slides(source, sourceInstagram, false));
   assert.deepEqual(
     JSON.parse(actual('.pxl-swiper-container').attr('data-settings')),

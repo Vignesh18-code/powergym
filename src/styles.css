@@ -36,3 +36,5 @@ html{scroll-padding-top:90px}body{margin:0;background:#110e10;color:#9a9a9a}#roo
 #pxl-footer-elementor > .footer-elementor-inner > .container{width:100%;max-width:none;padding:0}
 #pxl-footer-elementor > .footer-elementor-inner > .container > .row{margin:0}
 #pxl-footer-elementor > .footer-elementor-inner > .container > .row > .col-12{padding:0}
+
+.menu-search-status{padding:0 30px;color:#fff;font-size:14px}

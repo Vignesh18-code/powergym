@@ -257,7 +257,7 @@ export default function useMotion(setOverlay) {
     document.querySelectorAll('.mptt-navigation-tabs a').forEach(anchor => {
       on(anchor, 'click', event => {
         event.preventDefault();
-        tables.forEach(table => { table.style.display = table.id === anchor.getAttribute('href') ? 'table' : 'none'; });
+        tables.forEach(table => { table.style.display = table.id === anchor.getAttribute('href')?.slice(1) ? 'table' : 'none'; });
         document.querySelectorAll('.mptt-navigation-tabs li').forEach(item => item.classList.remove('active'));
         anchor.parentElement.classList.add('active');
       });
