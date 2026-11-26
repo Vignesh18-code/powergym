@@ -243,6 +243,55 @@ export default function useMotion(setOverlay) {
     });
     if (eventCards[0]) activateEvent(eventCards[0]);
 
+    const membershipCards = [...document.querySelectorAll('#membership .pxl-pricing1')];
+    membershipCards.forEach(card => {
+      const emphasize = () => membershipCards.forEach(item => item.classList.toggle('is-popular', item === card));
+      on(card, 'mouseenter', emphasize);
+      on(card, 'focusin', emphasize);
+    });
+    const tabFrames = new Map();
+    cleanups.push(() => tabFrames.forEach(frame => cancelAnimationFrame(frame)));
+    document.querySelectorAll('#membership .pxl-tab--title').forEach(tab => {
+      tab.setAttribute('aria-selected', String(tab.classList.contains('active')));
+      const section = tab.closest('#membership');
+      const activate = () => {
+        const target = tab.dataset.target;
+        section.querySelectorAll('.pxl-tab--title').forEach(item => {
+          const active = item.dataset.target === target;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-selected', String(active));
+        });
+        section.querySelectorAll('.pxl-tab--content').forEach(panel => {
+          cancelAnimationFrame(tabFrames.get(panel));
+          const opening = '#' + panel.id === target;
+          const start = panel.getBoundingClientRect().height;
+          panel.style.display = 'block';
+          panel.style.height = '';
+          const end = opening ? panel.getBoundingClientRect().height : 0;
+          panel.style.overflow = 'hidden';
+          const began = performance.now();
+          let frame;
+          const tick = now => {
+            const progress = reduced ? 1 : Math.min(1, (now - began) / 300);
+            panel.style.height = `${start + (end - start) * swing(progress)}px`;
+            if (progress < 1) { frame = requestAnimationFrame(tick); tabFrames.set(panel, frame); }
+            else {
+              tabFrames.delete(panel);
+              panel.style.height = '';
+              panel.style.overflow = '';
+              panel.style.display = opening ? 'block' : 'none';
+            }
+          };
+          frame = requestAnimationFrame(tick);
+          tabFrames.set(panel, frame);
+        });
+      };
+      on(tab, 'click', activate);
+      on(tab, 'keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(); }
+      });
+    });
+
     const tables = [...document.querySelectorAll('.mptt-shortcode-table')];
     tables.forEach((element, index) => { element.style.display = index === 0 ? 'table' : 'none'; });
     document.querySelectorAll('.mptt-navigation-tabs a').forEach(anchor => {

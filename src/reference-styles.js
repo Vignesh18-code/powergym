@@ -7,6 +7,7 @@ export const styles = [
   "/assets/087742cc-post-9.css",
   "/assets/6310823f-post-131.css",
   "/assets/595650c3-home2-contact-instagram.css",
+  "/assets/home3-offer-membership.css",
   "/assets/29b254df-post-2991.css",
   "/assets/538770d6-post-127.css",
   "/assets/709b9c07-post-118.css",
