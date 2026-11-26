@@ -133,7 +133,7 @@ function mountMotion({ reduced = false, continuous = true, carouselKind = 'gener
   let cleanup;
   const dependencies = {
     useEffect: callback => { cleanup = callback(); },
-    Swiper, VanillaTilt, createReferenceReveal,
+    Swiper, VanillaTilt, createReferenceReveal, setupReferenceMembership: () => () => {},
     createReferenceSmoke: () => smoke,
     setupReferenceCursor: () => () => { cursor.disposed = true; },
     swing, counterValue, parallaxValue,

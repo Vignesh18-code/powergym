@@ -1,5 +1,11 @@
 # Reference animation runtimes
 
+## jQuery effects for Home 3 membership
+
+`jquery.reference.js` retains the complete factory from the reference's jQuery 3.7.1, whose source and SHA-256 are recorded in `scripts/fixtures/referenceTiming.sources.json`. Only the UMD wrapper and WordPress global `noConflict()` invocation are replaced with an ESM factory export. Calling it with the `noGlobal` argument keeps `$` and `jQuery` off the window. The factory body is checked byte-for-byte by `membership-motion.test.mjs`; its MIT license is in `jquery.LICENSE`.
+
+The scoped membership adapter uses the source's `slideUp(300)` / `slideDown(300)` calls, including its effects queues and vertical property tweens. Cleanup stops queued work and restores panel styles. No general WordPress runtime is loaded.
+
 These are the exact public scripts used by the reference website, not an inferred package version. Retrieved 26 November 2026. Both are MIT licensed; license texts are included alongside the code.
 
 ## WOW

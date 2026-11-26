@@ -1,5 +1,5 @@
-import {createElement, memo} from 'react';
-import parse, {attributesToProps} from 'html-react-parser';
+import {createElement, memo, useState} from 'react';
+import parse, {attributesToProps, domToReact} from 'html-react-parser';
 import './WobbleLabel.css';
 
 function textContent(node) {
@@ -20,7 +20,20 @@ export function renderWobble(node) {
   );
 }
 
+function InitialWobble({node}) {
+  const [hovered, setHovered] = useState(false);
+  const label = textContent(node).trim().replace(/[\t\n\r ]+/g, ' ');
+  return createElement(node.name, {
+    ...attributesToProps(node.attribs), 'aria-label': label,
+    onMouseOver: () => setHovered(true), onFocus: () => setHovered(true),
+  }, !hovered && domToReact(node.children),
+  ...[...label].map((character, index) => <span className="letter" aria-hidden="true" style={hovered ? undefined : {display:'none'}} key={index}>{character === ' ' ? '\u00a0' : character}</span>));
+}
+
 /** Editable section templates are in src/content; no WordPress runtime is required. */
 export default memo(function ReferenceSection({html, id}) {
-  return <div id={id} className="reference-section">{parse(html, {replace: renderWobble})}</div>;
+  const replace = id === 'offer' || id === 'membership'
+    ? node => node.attribs?.class?.split(/\s+/).includes('pxl-wobble') ? <InitialWobble node={node}/> : undefined
+    : renderWobble;
+  return <div id={id} className="reference-section">{parse(html, {replace})}</div>;
 });
