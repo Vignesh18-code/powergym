@@ -2,6 +2,8 @@
 
 Full homepage recreation of https://demo.bravisthemes.com/hadkaur/, excluding **Pricing Plans** and **Client Testimonials / Reviews** as requested.
 
+The Contact section and Instagram strip from [Home 2](https://demo.bravisthemes.com/hadkaur/home-2/) follow News, immediately before the existing single footer. Contact is part of this homepage, not a separate page.
+
 ## Run
 
 ```sh
@@ -22,15 +24,20 @@ Vite serves http://127.0.0.1:5173. `npm run build` produces the static site in `
 - `src/vendor/` contains the reference Swiper 5.3.6, WOW, and VanillaTilt runtimes, with licenses and provenance. Swiper includes a narrowly scoped prototype-pollution guard that preserves its rendering and transition code.
 - `src/components/BmiCalculator.jsx` owns the interactive calculator. Values are computed locally and never submitted.
 - `src/components/BmiSelect.jsx` renders the reference-style dropdown with its original classes and CSS animation. `src/components/Overlay.jsx` renders the reference navigation panels.
+- `src/content/Contact.html` and `src/content/Instagram.html` contain the added Home 2 sections. Their scoped reference styles are in `public/assets/595650c3-home2-contact-instagram.css`; form adjustments are in `src/components/ContactForm.css`.
+- `src/components/ContactForm.jsx` owns accessible field labels, browser validation, and the email-app handoff. Change `contactRecipient` in `src/contact.js` to configure its recipient, currently `vignesh.teach01@gmail.com`. Submission opens a populated `mailto:` draft; the visitor must send it in their email app. There is no automatic server delivery, and no test email was sent.
+- Instagram links retain the source's `#` destinations. Replace them in `src/content/Instagram.html` when a real account is available.
 
 The homepage keeps the reference's demo copy, people, dates, contact details, and branding. Replace these before using this as the public site for a different business. Supporting article, service, trainer, and class links open the original reference detail pages in a new tab; those pages are not part of this homepage build. YouTube playback requires an internet connection; local images, fonts, and styles do not.
 
 ## Verification
 
-Run `npm test` for the 25 source-differential, lifecycle, responsive-resize, and vendor-safety tests. Run `npm run build` for the production bundle.
+Run `npm test` for the 31 source-differential, lifecycle, responsive-resize, vendor-safety, and contact/Instagram tests; all 31 passed in the latest run. Run `npm run build` for the production bundle.
 
 The latest browser audit compares 133 retained Elementor nodes at desktop and mobile sizes, including relative geometry and computed styles. It also measures the scrolling header, desktop panel, mobile navigation, and toolbar. Deterministic tests execute the original downloaded scripts alongside the replacements and compare smoke drawing commands, parallax frames, counter values, easing samples, and cursor states.
 
 The smoke now uses the texture from the same repository, branch, and path named by the original script, with the original particle and drawing algorithm. The obsolete RawGit endpoint used by the live demo returns 404; the bundled texture repairs that failure without a procedural substitute.
 
 See [the visual audit](docs/visual-audit.md) for measurements and verification boundaries. These checks establish source-algorithm agreement and sampled browser geometry; they are not a synchronized pixel comparison of every whole-page frame.
+
+The [Contact and Instagram audit](docs/home2-contact-instagram-audit.md) records 38 selected nodes across six viewport sizes, 18 computed-style properties, and live carousel/button transition samples. All compared styles match in the stable, unfocused state; the largest measured bounds difference is 0.039px.

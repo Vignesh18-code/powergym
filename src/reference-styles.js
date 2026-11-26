@@ -1,10 +1,12 @@
 export const styles = [
   "/assets/79588073-pxl-main-css.min.css",
   "/assets/197b62ea-all.min.css",
+  "/assets/b1f1b57d-contact-form-7.min.css",
   "/assets/11423bb2-mptt-style.min.css",
   "/assets/2efa3e8a-custom-frontend.min.css",
   "/assets/087742cc-post-9.css",
   "/assets/6310823f-post-131.css",
+  "/assets/595650c3-home2-contact-instagram.css",
   "/assets/29b254df-post-2991.css",
   "/assets/538770d6-post-127.css",
   "/assets/709b9c07-post-118.css",

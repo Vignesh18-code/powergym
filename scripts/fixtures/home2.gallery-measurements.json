@@ -1,0 +1,9 @@
+{
+  "url": "https://demo.bravisthemes.com/hadkaur/home-2/",
+  "context": "Independent fresh-load browser measurements from the parent visual audit. Below 1200px, the reference initializes Swiper before Elementor adds its 30px stretch; these measurements retain that observed geometry.",
+  "measurements": [
+    { "viewportWidth": 1440, "containerWidth": 1430, "slideWidth": 357.5 },
+    { "viewportWidth": 1024, "containerWidth": 1014, "slideWidth": 328 },
+    { "viewportWidth": 390, "containerWidth": 380, "slideWidth": 350 }
+  ]
+}

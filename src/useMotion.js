@@ -130,7 +130,8 @@ export default function useMotion(setOverlay) {
       // constraint, recalculated on resize rather than leaving stale geometry.
       const isServiceRow = Boolean(element.closest('.pxl-service-carousel1'));
       const isTeamRow = Boolean(element.closest('.pxl-team-layout1'));
-      const measuredWidth = () => (isServiceRow && window.innerWidth < 1200) || (isTeamRow && window.innerWidth < 768)
+      const isGalleryRow = Boolean(element.closest('.pxl-gallery-carousel1'));
+      const measuredWidth = () => ((isServiceRow || isGalleryRow) && window.innerWidth < 1200) || (isTeamRow && window.innerWidth < 768)
         ? Math.max(1, element.clientWidth - 30) : undefined;
       const instance = new Swiper(element, {
         wrapperClass: 'pxl-swiper-wrapper',

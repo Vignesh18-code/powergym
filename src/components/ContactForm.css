@@ -1,0 +1,4 @@
+/* Empty controls show the original demo's labels while accepting real input. */
+#contact .wpcf7-form-control::placeholder{color:inherit;opacity:1}
+#contact .pxl-item--svg-stroke{max-width:none}
+#contact .wpcf7-response-output.contact-handoff{display:block;margin:24px 0 0;padding:12px 16px;border:1px solid var(--primary-color);font-size:14px;line-height:1.7;color:inherit}

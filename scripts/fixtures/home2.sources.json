@@ -1,0 +1,19 @@
+[
+  {
+    "file": "home2.sections.original.html",
+    "url": "https://demo.bravisthemes.com/hadkaur/home-2/",
+    "sha256": "c15b6dcfd17b633369fd24eadb4a3848d5d216f7b1141bc566365d86e717ec1f",
+    "completeResponseSHA256": "eb7e333cdc622932031c5cd4360e5c1ba65d82fb7936c34b184c38c0399c0131",
+    "note": "Unchanged source substrings for sections 6a166e7 and d11b3d5; unrelated page markup omitted."
+  },
+  {
+    "file": "home2.post3093.original.css",
+    "url": "https://demo.bravisthemes.com/hadkaur/wp-content/uploads/elementor/css/post-3093.css?ver=1789503097",
+    "sha256": "9a564dec91e813d3b291ff4571a387a65fb0b2ab41182a25088b69faeabf92a9"
+  },
+  {
+    "file": "home2.swiper.original.js",
+    "url": "https://demo.bravisthemes.com/hadkaur/wp-content/uploads/siteground-optimizer-assets/pxl-swiper.min.js?ver=1.0.0",
+    "sha256": "43abf5ade5d75b9084403f609e518c1321d8a413c13ff39888ad214e15978a3d"
+  }
+]
