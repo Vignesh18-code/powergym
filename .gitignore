@@ -5,3 +5,8 @@ dist/
 .env.*
 *.log
 .openai/*local*
+.claude/
+
+# Original files from the gym team (full-size photos, 56 MB source video).
+# The site uses optimised copies in public/assets/powergym/, so the originals stay out of git and the deploy.
+public/newassets/

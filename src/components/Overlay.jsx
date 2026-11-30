@@ -13,6 +13,8 @@ const mobileContent = panelContent('mobile');
 export default function Overlay({type, onClose}) {
   const dialog = useRef(null);
   const closeTimer = useRef(null);
+  // Section to reveal once the modal has closed and page scrolling is unlocked.
+  const pendingTarget = useRef(null);
   const submenuAnimations = useRef(new Map());
   const [active, setActive] = useState(false);
   const [searchMessage, setSearchMessage] = useState('');
@@ -57,6 +59,17 @@ export default function Overlay({type, onClose}) {
       if (!bodyWasLocked) document.body.classList.remove('body-overflow');
       window.dispatchEvent(new CustomEvent('hadkaur:overlaychange', {detail: {open: false}}));
       if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus({preventScroll: true});
+      // While the modal is open the page cannot scroll (and its sections are inert), so a
+      // menu link or search result scrolls only now, after the lock has been released.
+      const pending = pendingTarget.current;
+      if (pending?.element.isConnected) {
+        if (pending.hash && location.hash !== pending.hash) history.pushState(null, '', pending.hash);
+        // window.scrollTo, not scrollIntoView: the page's running motion cancels a smooth
+        // scrollIntoView after a few pixels. Keep the header clearance the page declares.
+        const headerClearance = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const top = pending.element.getBoundingClientRect().top + window.scrollY - headerClearance;
+        window.scrollTo({top, behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'});
+      }
     };
   }, [requestClose]);
 
@@ -135,6 +148,12 @@ export default function Overlay({type, onClose}) {
     } else if (anchor?.getAttribute('href') === '#') {
       event.preventDefault();
     } else if (anchor?.getAttribute('href')?.startsWith('#')) {
+      const hash = anchor.getAttribute('href');
+      const element = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (element) {
+        event.preventDefault();
+        pendingTarget.current = {element, hash};
+      }
       requestClose();
     }
   }
@@ -150,8 +169,8 @@ export default function Overlay({type, onClose}) {
       return;
     }
     setSearchMessage('');
+    pendingTarget.current = {element: match, hash: `#${match.id}`};
     requestClose();
-    match.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'});
   }
 
   if (isVideo) {

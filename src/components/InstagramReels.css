@@ -1,0 +1,325 @@
+/* Modern dark-theme vertical gym reels showcase matching Power Gym (#110e10 / #E01E37). */
+.powergym-reels {
+  width: 100%;
+  flex: 0 0 100%;
+  padding: 0 24px 80px;
+  box-sizing: border-box;
+}
+
+.powergym-reels__header {
+  max-width: 1340px;
+  margin: 0 auto 36px;
+  padding: 20px 26px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(28, 22, 25, 0.92) 0%, rgba(17, 14, 16, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.powergym-reels__profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: #fff;
+  group: profile;
+}
+
+.powergym-reels__avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--powergym-red-gradient, var(--primary-color));
+  box-shadow: 0 8px 22px rgba(var(--primary-color-rgb, 224, 30, 55), 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 24px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.powergym-reels__profile:hover .powergym-reels__avatar,
+.powergym-reels__profile:focus-visible .powergym-reels__avatar {
+  transform: scale(1.05);
+  box-shadow: 0 10px 28px rgba(var(--primary-color-rgb, 224, 30, 55), 0.5);
+}
+
+.powergym-reels__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.powergym-reels__eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+  line-height: 1.2;
+}
+
+.powergym-reels__handle {
+  font-family: "plateia bold", sans-serif;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: #fff;
+  transition: color 0.25s ease;
+}
+
+.powergym-reels__profile:hover .powergym-reels__handle,
+.powergym-reels__profile:focus-visible .powergym-reels__handle {
+  color: var(--primary-color);
+}
+
+.powergym-reels__follow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 28px;
+  border-radius: 12px;
+  background: var(--powergym-red-gradient, var(--primary-color));
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(var(--primary-color-rgb, 224, 30, 55), 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.powergym-reels__follow-btn i.fa-instagram {
+  font-size: 17px;
+}
+
+.powergym-reels__follow-arrow {
+  font-size: 12px;
+  transition: transform 0.25s ease;
+}
+
+.powergym-reels__follow-btn:hover,
+.powergym-reels__follow-btn:focus-visible {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(var(--primary-color-rgb, 224, 30, 55), 0.5);
+  filter: brightness(1.06);
+}
+
+.powergym-reels__follow-btn:hover .powergym-reels__follow-arrow,
+.powergym-reels__follow-btn:focus-visible .powergym-reels__follow-arrow {
+  transform: translateX(4px);
+}
+
+.powergym-reels__grid {
+  max-width: 1340px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.powergym-reels__card {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #141113;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.powergym-reels__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 14, 16, 0.38) 0%,
+    rgba(17, 14, 16, 0) 24%,
+    rgba(17, 14, 16, 0) 74%,
+    rgba(17, 14, 16, 0.72) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.powergym-reels__card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--powergym-red-gradient, var(--primary-color));
+  opacity: 0.75;
+  transition: opacity 0.3s ease, height 0.3s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .powergym-reels__card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(var(--primary-color-rgb, 224, 30, 55), 0.75);
+    box-shadow: 0 26px 56px rgba(0, 0, 0, 0.7), 0 0 28px rgba(var(--primary-color-rgb, 224, 30, 55), 0.22);
+  }
+  .powergym-reels__card:hover::after {
+    opacity: 1;
+    height: 4px;
+  }
+}
+
+.powergym-reels__card.is-unmuted {
+  border-color: var(--primary-color);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.7), 0 0 32px rgba(var(--primary-color-rgb, 224, 30, 55), 0.3);
+}
+
+.powergym-reels__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #141113;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .powergym-reels__card:hover .powergym-reels__video {
+    transform: scale(1.025);
+  }
+}
+
+.powergym-reels__ig-link {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17, 14, 16, 0.62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 17px;
+  text-decoration: none;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+
+.powergym-reels__ig-link:hover,
+.powergym-reels__ig-link:focus-visible {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+.powergym-reels__controls {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.powergym-reels__btn {
+  pointer-events: auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(17, 14, 16, 0.68);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.powergym-reels__btn:hover,
+.powergym-reels__btn:focus-visible,
+.powergym-reels__btn.is-active {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+@media (max-width: 1199px) {
+  .powergym-reels__header,
+  .powergym-reels__grid {
+    max-width: 720px;
+  }
+  .powergym-reels__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .powergym-reels {
+    padding: 0 16px 56px;
+  }
+  .powergym-reels__header {
+    padding: 18px 20px;
+    margin-bottom: 24px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .powergym-reels__handle {
+    font-size: 16px;
+  }
+  .powergym-reels__follow-btn {
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .powergym-reels__grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: min(280px, 78vw);
+    gap: 16px;
+    max-width: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+  }
+  .powergym-reels__grid::-webkit-scrollbar {
+    display: none;
+  }
+  .powergym-reels__card {
+    scroll-snap-align: start;
+  }
+}

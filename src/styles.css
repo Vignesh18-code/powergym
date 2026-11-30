@@ -1,8 +1,8 @@
 /* Deliberately narrow overrides: the locally bundled reference styles own the design. */
 html{scroll-padding-top:90px}body{margin:0;background:#110e10;color:#9a9a9a}#root{overflow:clip;min-height:100vh}
-.reference-section{scroll-margin-top:90px;width:100%}
+.reference-section{width:100%}
 .elementor-section.elementor-section-stretched{width:100%;left:0}
-.skip-link{position:fixed;left:20px;top:-80px;z-index:9999;padding:12px 20px;background:#ff4d24;color:white}
+.skip-link{position:fixed;left:20px;top:-80px;z-index:9999;padding:12px 20px;background:var(--primary-color);color:white}
 .skip-link:focus{top:15px}
 .pxl-swiper-container{overflow:hidden}
 .pxl-swiper-wrapper{display:flex}
@@ -10,9 +10,9 @@ html{scroll-padding-top:90px}body{margin:0;background:#110e10;color:#9a9a9a}#roo
 .pxl-image-tilt{will-change:transform}
 .smoke-canvas{pointer-events:none}
 
-.calculator-result{display:none;margin-top:30px;padding:28px;background:#171315;border:1px solid #ff4d24;color:#ddd;width:100%;text-align:left}
+.calculator-result{display:none;margin-top:30px;padding:28px;background:#171315;border:1px solid var(--primary-color);color:#ddd;width:100%;text-align:left}
 .calculator-result.shown{display:block}
-.calculator-result strong{color:#ff4d24}
+.calculator-result strong{color:var(--primary-color)}
 .calculator-result h4{font-size:20px}
 .calculator-result small{font-size:13px}
 .pxl-bmi-bmr .left-content{width:100%}
@@ -21,16 +21,15 @@ html{scroll-padding-top:90px}body{margin:0;background:#110e10;color:#9a9a9a}#roo
 .mptt-shortcode-wrapper{overflow-x:auto}
 .mptt-shortcode-table{min-width:820px}
 .pxl-event-list .pxl-item--container{cursor:pointer}
-.pxl-event-list .pxl-item--container:focus-visible{outline:2px solid #ff4d24;outline-offset:4px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ff4d24;outline-offset:4px}
+.pxl-event-list .pxl-item--container:focus-visible{outline:2px solid var(--primary-color);outline-offset:4px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--primary-color);outline-offset:4px}
 .pxl-heading .pxl-item--svg-stroke{overflow:visible}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 .wow{visibility:visible!important}}
 .pxl-heading .pxl-item--svg-stroke{max-width:100%}
 .pxl-text-slip .pxl-item--inner{will-change:transform}
 
-:root{--swiper-theme-color:#ff4d24}
+:root{--swiper-theme-color:var(--primary-color)}
 
-.pxl-team-layout1 .pxl-item--position{font-family:Montserrat,sans-serif;font-size:14px;font-weight:400;letter-spacing:.42px}
 
 /* Reproduce Elementor's full-width footer section stretch without its runtime. */
 #pxl-footer-elementor > .footer-elementor-inner > .container{width:100%;max-width:none;padding:0}
@@ -38,3 +37,182 @@ html{scroll-padding-top:90px}body{margin:0;background:#110e10;color:#9a9a9a}#roo
 #pxl-footer-elementor > .footer-elementor-inner > .container > .row > .col-12{padding:0}
 
 .menu-search-status{padding:0 30px;color:#fff;font-size:14px}
+
+/* Hero banner: gym team footage replaces the reference background photo, with a modern layout and no foreground cutout image. */
+.pxl-hero-video{overflow:hidden;background:#110e10 url('/assets/powergym/banner-poster.jpg') center/cover no-repeat}
+.pxl-hero-video__media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.pxl-hero-video::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 22% 45%,rgba(17,14,16,.84) 0%,rgba(17,14,16,.58) 55%,rgba(17,14,16,.38) 100%),linear-gradient(180deg,rgba(17,14,16,.35) 0%,rgba(17,14,16,0) 55%,#110e10 100%)}
+@media(prefers-reduced-motion:reduce){.pxl-hero-video__media{display:none}}
+
+#root .elementor-element.elementor-element-0e87d67.powergym-hero{padding:190px 24px 140px;min-height:84vh;display:flex;align-items:center;box-sizing:border-box}
+.powergym-hero .elementor-container{width:100%;max-width:1300px;margin:0 auto}
+.powergym-hero__content{position:relative;z-index:3;max-width:860px;display:flex;flex-direction:column;align-items:flex-start;gap:24px;text-align:left}
+.powergym-hero__badge{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;background:rgba(20,17,19,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);color:#f3f3f3;font-family:"Montserrat",sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.powergym-hero__badge-dot{width:8px;height:8px;border-radius:50%;background:var(--primary-color);box-shadow:0 0 12px var(--primary-color);flex-shrink:0}
+.powergym-hero__title{margin:0;display:flex;flex-direction:column;gap:4px;font-family:"plateia bold",sans-serif;font-weight:400;font-size:clamp(42px,6.2vw,84px);line-height:1.08;letter-spacing:.04em;color:#fff;text-transform:uppercase}
+.powergym-hero__title-line{display:block;color:#fff;text-shadow:0 12px 34px rgba(0,0,0,.55)}
+.powergym-hero__title-accent{display:block;color:var(--primary-color);text-shadow:0 12px 38px rgba(var(--primary-color-rgb),.32)}
+.powergym-hero__lead{margin:0;max-width:620px;font-family:"Montserrat",sans-serif;font-size:17px;line-height:1.7;color:rgba(255,255,255,.84);font-weight:400}
+.powergym-hero__actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:6px}
+.powergym-hero__btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:17px 32px;border-radius:12px;font-family:"Montserrat",sans-serif;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease}
+.powergym-hero__btn--primary{background:var(--powergym-red-gradient);color:#fff;box-shadow:0 12px 30px rgba(var(--primary-color-rgb),.38);border:1px solid transparent}
+.powergym-hero__btn--primary i{font-size:12px;transition:transform .25s ease}
+.powergym-hero__btn--primary:hover,.powergym-hero__btn--primary:focus-visible{color:#fff;transform:translateY(-2px);box-shadow:0 16px 36px rgba(var(--primary-color-rgb),.55)}
+.powergym-hero__btn--primary:hover i,.powergym-hero__btn--primary:focus-visible i{transform:translateX(4px)}
+.powergym-hero__btn--ghost{background:rgba(20,17,19,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.powergym-hero__btn--ghost:hover,.powergym-hero__btn--ghost:focus-visible{color:#fff;border-color:var(--primary-color);background:rgba(224,30,55,.16);transform:translateY(-2px)}
+.powergym-hero__stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:100%;max-width:760px;margin-top:20px;padding:20px 26px;border-radius:16px;background:rgba(17,14,16,.68);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1)}
+.powergym-hero__stat{display:flex;flex-direction:column;gap:4px;padding-left:14px;border-left:2px solid var(--primary-color)}
+.powergym-hero__stat-value{font-family:"plateia bold",sans-serif;font-size:15px;line-height:1.25;letter-spacing:.05em;color:#fff}
+.powergym-hero__stat-label{font-family:"Montserrat",sans-serif;font-size:12px;line-height:1.4;color:rgba(255,255,255,.68);font-weight:500}
+
+/* Power Gym theme: a rich red replaces the reference theme's orange (#FF4D24) everywhere.
+   The reference stylesheets read --primary-color; rules that hard-code the orange are re-pointed below. */
+:root{
+ --powergym-red:#E01E37;--powergym-red-rgb:224,30,55;--powergym-red-deep:#A3102A;
+ --powergym-red-gradient:linear-gradient(135deg,#F23A50 0%,#E01E37 50%,#A3102A 100%);
+ --powergym-red-band:linear-gradient(90deg,#A3102A 0%,#E01E37 22%,#E01E37 78%,#A3102A 100%);
+ --primary-color:var(--powergym-red);--primary-color-rgb:var(--powergym-red-rgb);
+ --link-color:var(--powergym-red);--link-color-hover:var(--powergym-red);--link-color-active:var(--powergym-red);
+}
+/* Burger menu: red square on desktop, red lines in the mobile header. */
+.pxl-hidden-panel-button.style-2{background:var(--powergym-red-gradient)}
+#pxl-header-elementor #pxl-header-mobile.style-dark .pxl-nav-mobile-button::before,#pxl-header-elementor #pxl-header-mobile.style-dark .pxl-nav-mobile-button::after,#pxl-header-elementor #pxl-header-mobile.style-dark .pxl-nav-mobile-button span{background-color:var(--powergym-red)}
+/* Class cards: no "///" mark above the titles (every service card layout the theme ships). */
+.pxl-service-carousel1 .pxl-item--title::after,.pxl-service-grid-layout1 .pxl-item--title::after,.pxl-service-grid-layout2 .pxl-item--title::after{display:none}
+/* About athlete (gym team photo): higher-resolution file, shown at the reference image's size (441×839). */
+@media(min-width:1025px){.elementor-131 .elementor-element.elementor-element-7953166 .pxl-image-single img{max-height:839px}}
+
+/* Reference rules that hard-code #FF4D24 instead of reading --primary-color (same selectors, theme red). */
+.pxl-event-list .pxl-event-inner .pxl-item--container.is-popular{border-color:var(--primary-color)}
+@media screen and (max-width:1199px){.pxl-menu-primary li>a:hover,.pxl-menu-primary li>a.current,.pxl-menu-primary li.current_page_item>a,.pxl-menu-primary li.current-menu-item>a,.pxl-menu-primary li.current_page_ancestor>a,.pxl-menu-primary li.current-menu-ancestor>a{color:var(--primary-color)}}
+.pxl-counter2 .pxl--item-inner{border-bottom:4px solid var(--primary-color)}
+.pxl-item--star.one-star i:nth-child(1){color:var(--primary-color)}
+.pxl-item--star.two-star i:nth-child(1),.pxl-item--star.two-star i:nth-child(2){color:var(--primary-color)}
+.pxl-item--star.three-star i:nth-child(1),.pxl-item--star.three-star i:nth-child(2),.pxl-item--star.three-star i:nth-child(3){color:var(--primary-color)}
+.pxl-item--star.four-star i:nth-child(1),.pxl-item--star.four-star i:nth-child(2),.pxl-item--star.four-star i:nth-child(3),.pxl-item--star.four-star i:nth-child(4){color:var(--primary-color)}
+.pxl-item--star.five-star i{color:var(--primary-color)}
+.pxl-navigation-tab .pxl-tabs--title .pxl-tab--title:before{box-shadow:0 4px 20px rgba(var(--primary-color-rgb),.3)}
+.pxl-tabs.style-button-set .pxl-tabs--title .pxl-tab--title:before{box-shadow:0 4px 20px rgba(var(--primary-color-rgb),.3)}
+.elementor-5583 .elementor-element.elementor-element-0a55084 .pxl-button .btn:hover span, .elementor-5583 .elementor-element.elementor-element-0a55084 .pxl-button .btn:focus span{color:var(--primary-color)}
+.elementor-2991 .elementor-element.elementor-element-02d4974 .pxl-button .btn:hover span, .elementor-2991 .elementor-element.elementor-element-02d4974 .pxl-button .btn:focus span{color:var(--primary-color)}
+.elementor-127 .elementor-element.elementor-element-f40a022 .pxl-heading .pxl-item--title{color:var(--primary-color)}
+.elementor-127 .elementor-element.elementor-element-8b28170 .pxl-heading .pxl-item--title{color:var(--primary-color)}
+.elementor-127 .elementor-element.elementor-element-522a53d .pxl-link a:hover{color:var(--primary-color)}
+.elementor-131 .elementor-element.elementor-element-4ea9f42 .pxl-button .btn:after, .elementor-131 .elementor-element.elementor-element-4ea9f42 .pxl-button .btn:before{background-color:var(--primary-color)}
+.elementor-131 .elementor-element.elementor-element-5b39deb:not(.elementor-motion-effects-element-type-background) > .elementor-widget-wrap, .elementor-131 .elementor-element.elementor-element-5b39deb > .elementor-widget-wrap > .elementor-motion-effects-container > .elementor-motion-effects-layer{background-color:var(--primary-color)}
+.elementor-3516 .elementor-element.elementor-element-0522bc7 .pxl-link a svg path{fill:var(--primary-color)}
+.elementor-3516 .elementor-element.elementor-element-0522bc7 .pxl-link a i{color:var(--primary-color)}
+.elementor-3516 .elementor-element.elementor-element-4a3688b .pxl-button .btn:after, .elementor-3516 .elementor-element.elementor-element-4a3688b .pxl-button .btn:before{background-color:var(--primary-color)}
+
+/* Moving exercise strips: dumbbell icon (still, no spin) with the words centred on the band. */
+.pxl-text-slip1 .pxl-item--text{align-items:center}
+/* Plateia's capitals sit 0.17em below the middle of their line box; lift them onto the band's centre line. */
+.pxl-text-slip1 .pxl-item--text .pxl-text-backdrop{transform:translateY(-.17em)}
+.pxl-text-slip1 .pxl-item--text svg.pxl-slip-icon{animation:none}
+.elementor-131 .elementor-element.elementor-element-a46ec75 .pxl-text-slip.pxl-text-white-shadow .pxl-item--container{background:var(--powergym-red-band)}
+/* Offer couple (gym team photo): keep headroom under the section edge instead of the full natural height. */
+.elementor-element-1c314f0 .pxl-image-single img{max-height:600px}
+
+/* "Get strong at Power Gym": the gym team's bright interior photo needs a dark tint so the white
+   heading and list stay readable — lighter behind the couple, deeper behind the text. */
+#offer .pxl-overlay--image::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,14,16,.45) 0%,rgba(17,14,16,.62) 45%,rgba(17,14,16,.82) 100%)}
+@media(max-width:880px){#offer .pxl-overlay--image::after{background:rgba(17,14,16,.72)}}
+
+/* ---------- Meet our fitness team ---------- */
+/* Three trainers as one fixed grid, so no card hides behind a swipe. */
+#trainers .elementor-element-d830a07 .pxl-swiper-wrapper{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;transform:none!important}
+#trainers .elementor-element-d830a07 .pxl-swiper-slide{width:auto!important;margin:0!important}
+/* The reference column kept 116px of right padding for a slider bleeding off-screen; align the row under the heading. */
+#trainers .elementor-element-d830a07 .pxl-carousel-inner{margin-left:0;margin-right:0}
+@media(min-width:768px){#trainers .elementor-element-49166c6 > .elementor-widget-wrap{padding-left:15px;padding-right:15px}}
+/* Space between the heading and the cards (they touched), and a normal gap below (was 236px on desktop). */
+#trainers .elementor-element-abb257f{margin-top:48px}
+#root .elementor-element.elementor-element-abb257f{padding-bottom:20px}
+/* Every card gets its full frame; the theme dropped right borders for a joined-up slider. */
+@media(min-width:1024px){#trainers .pxl-team-layout1.style-border .pxl-swiper-slide{border-width:1px;max-width:none}}
+/* Photo fills its frame, with a gentle zoom on hover for mouse users. */
+#trainers .pxl-team-layout1 .pxl-item--image{overflow:hidden}
+#trainers .pxl-team-layout1 .pxl-item--image img{display:block;width:100%;height:auto;transition:transform .5s ease}
+@media(hover:hover){#trainers .pxl-team-layout1 .pxl-item--inner:hover .pxl-item--image img{transform:scale(1.04)}}
+/* Name and role always visible under the photo (the theme's hover-only overlay never shows on touch screens).
+   Name first in the display face, role beneath as a small red label, red accent bar kept on the left. */
+#trainers .pxl-team-layout1 .pxl-item--holder{position:relative;left:auto;right:auto;bottom:auto;transform:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;display:flex;flex-direction:column-reverse;gap:6px;margin-top:18px;padding:2px 0 2px 16px}
+#trainers .pxl-team-layout1 .pxl-item--position{margin:0;font-family:"plateia bold",sans-serif;font-weight:400;font-size:20px;line-height:1.2;letter-spacing:.06em;color:#fff}
+#trainers .pxl-team-layout1 .pxl-item--title{font-size:12px;line-height:1.3;font-weight:600;letter-spacing:.14em;color:var(--primary-color)}
+@media(max-width:1023px){#trainers .elementor-element-d830a07 .pxl-swiper-wrapper{gap:16px}}
+/* Outlined "TEAM" behind the heading: keep the 60px size from 1200px down to tablets (the theme jumped back to 85px). */
+@media(min-width:768px) and (max-width:1024px){#trainers .elementor-element-f14939c .pxl-item--subtitle.px-sub-title-stroke{font-size:60px}}
+/* Outlined "TEAM": it sat 10px below the heading's top, completely hidden behind the white title.
+   Lift it above the heading like ABOUT / FEATURE / blog, and give the heading room for it. */
+#trainers .elementor-element-f14939c .pxl-heading .pxl-item--subtitle.px-sub-title-stroke{top:-58px}
+#trainers .elementor-element-f14939c{padding-top:48px}
+@media(max-width:767px){
+ #trainers .elementor-element-f14939c .pxl-heading .pxl-item--subtitle.px-sub-title-stroke{top:-30px}
+ #trainers .elementor-element-f14939c{padding-top:26px}
+}
+/* Up to 1024px the theme already adds 50px under the heading. */
+@media(max-width:1024px){#trainers .elementor-element-abb257f{margin-top:0}}
+@media(max-width:600px){
+ #trainers .elementor-element-d830a07 .pxl-swiper-wrapper{grid-template-columns:1fr;gap:32px}
+}
+
+/* ---------- Fitness Insights blog: the two posts shown together (no loop, no dots, nothing behind a swipe) ---------- */
+#news .pxl-post-carousel1 .pxl-swiper-wrapper{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;transform:none!important}
+#news .pxl-post-carousel1 .pxl-swiper-slide{width:auto!important;margin:0!important}
+@media(max-width:767px){#news .pxl-post-carousel1 .pxl-swiper-wrapper{grid-template-columns:1fr;gap:32px}}
+
+/* ---------- Responsive fixes for phones and tablets (the reference layout was desktop-first) ---------- */
+
+/* BMI button: the theme's 70px side padding left too little room for its label in narrow columns. */
+.pxl-bmi-bmr .ct-input .bmi-bmr-calc{padding-left:20px;padding-right:20px}
+
+/* "Take your next step" list: the hover photo (212px, pinned right) covered the end of longer titles
+   such as "DISCUSS YOUR FITNESS GOALS"; keep the text clear of it wherever the photo is shown. */
+@media(min-width:768px){.pxl-event-list .pxl-event-inner .pxl-item--container .pxl--item{padding-right:236px}}
+
+/* Tablets and small laptops (881–1199px): keep the desktop hero, but fit "FITNESS" inside the screen. */
+@media(min-width:881px) and (max-width:1199px){
+ #root .elementor-element.elementor-element-68ea1a3 .pxl-item--title{font-size:min(146px, calc((100vw - 165px) / 6.05))}
+ /* Faded "ABOUT" outline behind the About heading: 100px is 40px wider than its column here. */
+ #root .elementor-element.elementor-element-26a28ac .pxl-item-text--svg-stroke{font-size:90px}
+}
+
+/* Up to 1199px: timetable swipes sideways with equal day columns wide enough for every cell,
+   and the row labels stay pinned while swiping. */
+@media(max-width:1199px){
+ #timetable .mptt-shortcode-wrapper .mptt-shortcode-table{width:100%;min-width:900px;table-layout:fixed}
+ #timetable .mptt-shortcode-wrapper .mptt-shortcode-table th:first-child,#timetable .mptt-shortcode-wrapper .mptt-shortcode-table td.mptt-shortcode-hours{width:116px;position:sticky;left:0;z-index:2;background:#110e10}
+ #timetable .mptt-shortcode-wrapper .mptt-shortcode-table tbody .mptt-event-container .event-user{font-size:14px}
+}
+
+/* Phones and portrait tablets (≤880px). */
+@media(max-width:880px){
+ #root .elementor-element.elementor-element-0e87d67.powergym-hero{padding:116px 18px 90px;min-height:auto}
+ .powergym-hero__badge{font-size:10.5px;letter-spacing:.12em;padding:8px 14px}
+ .powergym-hero__lead{font-size:15px}
+ .powergym-hero__stats{grid-template-columns:1fr;gap:16px;padding:18px 20px}
+ .powergym-hero__actions{width:100%}
+ .powergym-hero__btn{flex:1 1 220px}
+ /* BMI: the button takes its own full-width row once the form columns get narrow. */
+ .pxl-bmi-bmr .ct-input.cms-button{flex:0 0 100%;max-width:100%;width:100%}
+}
+
+/* Phones (≤767px): natural text flow and an even section rhythm. */
+@media(max-width:767px){
+ /* Outlined "CONTACT" backdrop word: match the other outlined words (40px) so it fits the screen. */
+ #root .elementor-element.elementor-element-089893a .pxl-item-text--svg-stroke{font-size:40px}
+ /* About intro: flow as one paragraph (desktop keeps its designed line breaks). */
+ #about .pxl-text-editor br{display:none}
+ /* Section spacing: the reference stacks desktop-sized gaps of 170–240px on phones. */
+ #root .elementor-element.elementor-element-e88dfc0{padding-top:90px}
+ #root .elementor-element.elementor-element-82c46e8{margin-top:70px}
+ #root .elementor-element.elementor-element-abb257f{padding-bottom:30px}
+ #root .elementor-element.elementor-element-9285c5c{margin-top:50px}
+ #root .elementor-element.elementor-element-eeafe14{margin-top:60px}
+ #root .elementor-element.elementor-element-11db612{padding-bottom:30px}
+ #root .elementor-element.elementor-element-6d26b4c{padding-top:50px}
+ #root .elementor-element.elementor-element-d11b3d5{margin-top:60px}
+ /* Footer: its first column already opens with the logo; drop the second copy when columns stack. */
+ #root .elementor-element.elementor-element-ff510cb{display:none}
+}

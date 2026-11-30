@@ -26,7 +26,7 @@ Vite serves http://127.0.0.1:5173. `npm run build` produces the static site in `
 - `src/components/BmiSelect.jsx` renders the reference-style dropdown with its original classes and CSS animation. `src/components/Overlay.jsx` renders the reference navigation panels.
 - `src/content/Contact.html` and `src/content/Instagram.html` contain the added Home 2 sections. Their scoped reference styles are in `public/assets/595650c3-home2-contact-instagram.css`; form adjustments are in `src/components/ContactForm.css`.
 - `src/components/ContactForm.jsx` owns accessible field labels, browser validation, and the email-app handoff. Change `contactRecipient` in `src/contact.js` to configure its recipient, currently `vignesh.teach01@gmail.com`. Submission opens a populated `mailto:` draft; the visitor must send it in their email app. There is no automatic server delivery, and no test email was sent.
-- Instagram links open the official `@powergymae` account. Phone, map, email, WhatsApp and social links use published Power Gym details.
+- Instagram links open the official `@drjaisonspowergym` account (https://www.instagram.com/drjaisonspowergym/). Phone, map, email, WhatsApp and social links use published Power Gym details.
 
 Content and branding come from https://powergymuae.com/ and its About, Team, Classes and Contact pages. Dr Jaison Paulson appears in the original team-card design. Portraits, the original Power Gym logo and gym photography are stored in `public/assets/powergym/`; the asset manifest records their source URLs. Decorative hero and cutout imagery remain in their original frames.
 

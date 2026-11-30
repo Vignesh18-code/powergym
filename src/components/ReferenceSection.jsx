@@ -1,6 +1,7 @@
 import {createElement, memo, useState} from 'react';
 import parse, {attributesToProps, domToReact} from 'html-react-parser';
 import './WobbleLabel.css';
+import InstagramReels from './InstagramReels';
 
 function textContent(node) {
   return node.type === 'text' ? node.data : (node.children || []).map(textContent).join('');
@@ -32,8 +33,10 @@ function InitialWobble({node}) {
 
 /** Editable section templates are in src/content; no WordPress runtime is required. */
 export default memo(function ReferenceSection({html, id}) {
-  const replace = id === 'offer' || id === 'membership'
+  const wobble = id === 'offer' || id === 'membership'
     ? node => node.attribs?.class?.split(/\s+/).includes('pxl-wobble') ? <InitialWobble node={node}/> : undefined
     : renderWobble;
+  // Placeholder in the Instagram section for the live reels embed.
+  const replace = node => node.attribs && 'data-instagram-reels' in node.attribs ? <InstagramReels/> : wobble(node);
   return <div id={id} className="reference-section">{parse(html, {replace})}</div>;
 });

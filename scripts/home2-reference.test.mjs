@@ -81,27 +81,11 @@ test('contact retains source headings and form geometry with Power Gym copy', as
   assert.equal(button.attr('data-animation'), sourceContact.find('button[type="submit"]').attr('data-animation'));
 });
 
-test('Instagram preserves source image frames, overlays and motion with Power Gym photography', () => {
+test('Instagram section mounts the modern video-only reels showcase without the static photo carousel', () => {
   const actual = load(instagramHTML);
-  const assets = new Map(JSON.parse(read('./asset-manifest.json')).map(asset => [asset.file, asset.url]));
-  const slides = ($, root, local) => root.find('.pxl-swiper-slide').map((_, element) => {
-    const slide = $(element);
-    const image = slide.find('img');
-    const src = image.attr('src');
-    if (local) assert.ok(assets.has(src), `missing source mapping for ${src}`);
-    return {
-      width: image.attr('width'), height: image.attr('height'),
-      subtitle: normalizeText(slide.find('.pxl-content-subtitle').text()),
-      icon: slide.find('.pxl-content-icon i').attr('class'),
-    };
-  }).get();
-  assert.match(actual('section').text(), /@powergymae/);
-  actual('.pxl-item--inner > a').each((_, link) => assert.equal(actual(link).attr('href'), 'https://www.instagram.com/powergymae/'));
-  assert.deepEqual(slides(actual, actual('section'), true), slides(source, sourceInstagram, false));
-  assert.deepEqual(
-    JSON.parse(actual('.pxl-swiper-container').attr('data-settings')),
-    JSON.parse(sourceInstagram.find('.pxl-swiper-container').attr('data-settings')),
-  );
+  assert.equal(actual('section[data-id="d11b3d5"]').length, 1);
+  assert.equal(actual('[data-instagram-reels]').length, 1);
+  assert.equal(actual('.pxl-gallery-carousel').length, 0);
 });
 
 function originalGalleryOptions() {
@@ -133,8 +117,7 @@ function originalGalleryOptions() {
 }
 
 function actualGalleryOptions({ viewportWidth = 1440, containerWidth = 1430 } = {}) {
-  const actual = load(instagramHTML);
-  const container = actual('.pxl-swiper-container');
+  const container = sourceInstagram.find('.pxl-swiper-container');
   const element = {
     dataset: { settings: container.attr('data-settings') },
     clientWidth: containerWidth,

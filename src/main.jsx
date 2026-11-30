@@ -53,11 +53,11 @@ async function prepareDisplayFonts() {
   }
 }
 
-// Start the main cutout image request before parsing and mounting the full page.
+// Start the hero banner poster request before parsing and mounting the full page.
 const heroPreload = document.createElement('link');
 heroPreload.rel = 'preload';
 heroPreload.as = 'image';
-heroPreload.href = '/assets/ba3a9f04-ccv-1.png';
+heroPreload.href = '/assets/powergym/banner-poster.jpg';
 heroPreload.fetchPriority = 'high';
 document.head.appendChild(heroPreload);
 
