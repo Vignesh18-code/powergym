@@ -257,7 +257,7 @@ export default {
       if (url.pathname.startsWith('/api/')) return await handleApi(request, env);
       if (!env.ASSETS) return new Response('Assets unavailable', {status: 503});
       const isPage = url.pathname === '/' || url.pathname.startsWith('/staff/') || url.pathname.startsWith('/join/');
-      const assetUrl = new URL(request.url); if (isPage) assetUrl.pathname = '/index.html';
+      const assetUrl = new URL(request.url); if (isPage) assetUrl.pathname = '/';
       const result = await env.ASSETS.fetch(new Request(assetUrl, request));
       const response = new Response(result.body, result);
       response.headers.set('X-Content-Type-Options', 'nosniff');

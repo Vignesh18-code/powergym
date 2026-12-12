@@ -131,3 +131,9 @@ test('public membership summary omits customer PII and internal Stripe identifie
  assert.equal(data.amountMinor,25000);assert.equal(data.months,3);
  for(const key of ['email','name','customer_id','checkout_id','token','id'])assert.equal(data[key],undefined);f.db.close();
 });
+test('staff and customer deep links serve the root shell without asset canonical redirects',async()=>{
+ for(const path of ['/staff/memberships',`/join/${token}`]){
+  let assetPath;const response=await worker.fetch(new Request('https://gym.test'+path),{ASSETS:{fetch:async request=>{assetPath=new URL(request.url).pathname;return new Response('<html>app</html>');}}});
+  assert.equal(assetPath,'/');assert.equal(response.status,200);assert.equal(response.headers.get('Cache-Control'),'no-store');assert.equal(response.headers.get('Referrer-Policy'),'no-referrer');
+ }
+});
