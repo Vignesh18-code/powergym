@@ -67,7 +67,8 @@ await prepareDisplayFonts();
 document.body.classList.add(...bodyClass.trim().split(/\s+/));
 const root = createRoot(document.getElementById('root'));
 // Commit the page beneath the independently owned loader before starting its fade.
-flushSync(() => root.render(<App/>));
+const BillingApp = /^\/(staff|join)\//.test(location.pathname) ? (await import('./billing/BillingApp')).default : null;
+flushSync(() => root.render(BillingApp ? <BillingApp/> : <App/>));
 const disposeLoader = finishReferenceLoader(document.getElementById('pxl-loadding'), {
   maxLoadWait: STYLE_TIMEOUT_MS,
 });

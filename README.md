@@ -45,3 +45,11 @@ The smoke now uses the texture from the same repository, branch, and path named 
 See [the visual audit](docs/visual-audit.md) for measurements and verification boundaries. These checks establish source-algorithm agreement and sampled browser geometry; they are not a synchronized pixel comparison of every whole-page frame.
 
 The [Contact and Instagram audit](docs/home2-contact-instagram-audit.md) records 38 selected nodes across six viewport sizes, 18 computed-style properties, and live carousel/button transition samples. All compared styles match in the stable, unfocused state; the largest measured bounds difference is 0.039px.
+
+## Fixed-term Stripe memberships
+
+The protected staff desk at `/staff/memberships` supports customer-specific AED amounts and 3, 6 or 12-month terms. Customer pages show the complete commitment before Stripe checkout. D1 stores offers and payment history; signed webhooks reconcile successful/failed payments and finite subscription schedules. The first payment is taken at checkout; the remaining monthly instalments use a schedule that ends automatically.
+
+Use `npm run build:site` for the Sites Worker deployment. `npm run build` remains the static GitHub Pages build. `npm run dev` includes a loopback-only staff preview with an in-memory database and no real Stripe connection.
+
+**Billing is disabled pending Stripe credentials, a public webhook endpoint and sandbox end-to-end verification.** See [Stripe membership setup](docs/stripe-memberships.md) for configuration, authorisation, event types and remaining activation steps.

@@ -2,6 +2,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import {billingPreview} from './scripts/billing-preview.mjs';
 
 // GitHub Pages serves the site from /powergym/; other hosts serve it from the root.
 const base = process.env.BASE_PATH || '/';
@@ -33,8 +34,9 @@ function baseAssetPaths() {
 }
 
 export default defineConfig({
+ publicDir: process.env.SITE_PUBLIC_DIR || 'public',
  base,
- plugins: [react(), baseAssetPaths(), {
+ plugins: [react(), billingPreview(), baseAssetPaths(), {
   name:'reference-content-refresh',
   handleHotUpdate({file,server}) {
    // Swiper owns its slide order; remount the document after source edits.
