@@ -1,6 +1,6 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import {billingPreview} from './scripts/billing-preview.mjs';
 
@@ -33,10 +33,13 @@ function baseAssetPaths() {
  };
 }
 
-export default defineConfig({
+export default defineConfig(({mode}) => {
+ // Server-side only: read .env without the VITE_ prefix so the key is never exposed to browser code.
+ const localEnv = loadEnv(mode, process.cwd(), '');
+ return {
  publicDir: process.env.SITE_PUBLIC_DIR || 'public',
  base,
- plugins: [react(), billingPreview(), baseAssetPaths(), {
+ plugins: [react(), billingPreview({OPENAI_API_KEY: localEnv.OPENAI_API_KEY, OPENAI_MODEL: localEnv.OPENAI_MODEL}), baseAssetPaths(), {
   name:'reference-content-refresh',
   handleHotUpdate({file,server}) {
    // Swiper owns its slide order; remount the document after source edits.
@@ -45,4 +48,5 @@ export default defineConfig({
  }],
  build:{rollupOptions:{output:{manualChunks:{react:['react','react-dom','react-dom/client'],motion:['./src/vendor/swiper-5.3.6.js','./src/vendor/wow.reference.js','./src/vendor/vanilla-tilt.reference.js'],parser:['html-react-parser']}}}},
  server:{host:'127.0.0.1',port:5173}
+};
 });

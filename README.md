@@ -30,7 +30,7 @@ Vite serves http://127.0.0.1:5173. `npm run build` produces the static site in `
 
 Content and branding come from https://powergymuae.com/ and its About, Team, Classes and Contact pages. Dr Jaison Paulson appears in the original team-card design. Portraits, the original Power Gym logo and gym photography are stored in `public/assets/powergym/`; the asset manifest records their source URLs. Decorative hero and cutout imagery remain in their original frames.
 
-Membership cards use enquiries instead of invented prices. The existing timetable design displays published opening hours and directs visitors to request the current class schedule. Update `Membership.html` and `Timetable.html` when confirmed prices and sessions are available. The onboarding section replaces outdated demo events. Articles link to the existing Power Gym site. The mobile menu search searches this homepage locally.
+Membership cards use enquiries instead of invented prices. The timetable shows the gym as open 24/7 and lists its programs (cardio, HIIT, aerobics, boxing, personal training, rehabilitation training, Zumba); the class times in `src/content/Timetable.html` are a starter schedule for the gym to confirm. Update `Membership.html` and `Timetable.html` when confirmed prices and sessions are available. The onboarding section replaces outdated demo events. Articles link to the existing Power Gym site. The mobile menu search searches this homepage locally.
 
 See [the content migration audit](docs/powergym-content-audit.md) for verification and remaining content decisions.
 
@@ -53,3 +53,10 @@ The protected staff desk at `/staff/memberships` supports customer-specific AED 
 Use `npm run build:site` for the Sites Worker deployment. `npm run build` remains the static GitHub Pages build. `npm run dev` includes a loopback-only staff preview with an in-memory database and no real Stripe connection.
 
 **Billing is disabled pending Stripe credentials, a public webhook endpoint and sandbox end-to-end verification.** See [Stripe membership setup](docs/stripe-memberships.md) for configuration, authorisation, event types and remaining activation steps.
+
+## Power Gym AI chat
+
+A chat assistant (bottom-right "Ask Power Gym" button) answers gym, website and social-media questions in the visitor's language. It never shows prices: price and membership questions go to WhatsApp **056 669 4915**. Gym facts live in `src/chat/gymFacts.js`; update them there.
+
+- **AI answers** come from `POST /api/chat` (`server/chat.js`), which calls OpenAI with the server-side secret `OPENAI_API_KEY` (optional `OPENAI_MODEL`, default `gpt-4.1-mini`). The key is never sent to the browser. Locally, put it in `.env` (git-ignored) and run `npm run dev`. When deploying the Worker, set it as a secret in the hosting settings, never in code.
+- **Static hosts** such as GitHub Pages can't run the API, so the widget uses built-in answers (`src/chat/fallback.js`). To get AI answers on GitHub Pages, deploy the Worker and build with `VITE_CHAT_API_URL=https://<worker-host>/api/chat`. The Worker already allows requests from `https://vignesh18-code.github.io`; add more sites with `CHAT_ALLOWED_ORIGINS`.

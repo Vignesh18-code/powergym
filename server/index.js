@@ -1,3 +1,4 @@
+import {handleChat} from './chat.js';
 import {HttpError, parseOffer, agreement, TERMS_VERSION, EXPECTED_ACCOUNT, objectId, nowSeconds, stripeClient, checkoutParameters, scheduleParameters, addCalendarMonth, verifyWebhook} from './billing.js';
 const json = (data, status = 200) => Response.json(data, {status, headers: {'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer'}});
 const first = (db, sql, ...args) => db.prepare(sql).bind(...args).first();
@@ -151,6 +152,8 @@ export async function processEvent(db, env, event, api = stripeClient(env)) {
 }
 export async function handleApi(request, env) {
   const url = new URL(request.url), path = url.pathname, db = env.DB;
+  // Public AI assistant; it sets its own CORS headers and never needs the database.
+  if (path === '/api/chat') return handleChat(request, env);
   if (path === '/api/stripe/webhook' && request.method === 'POST') {
     if (!db || !env.STRIPE_SECRET_KEY || !env.STRIPE_WEBHOOK_SECRET) throw new HttpError(503, 'Webhook is not configured.');
     const raw = await request.text(); if (raw.length > 1000000) throw new HttpError(413, 'Payload too large.');
