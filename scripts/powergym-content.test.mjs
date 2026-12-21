@@ -30,8 +30,11 @@ test('Power Gym identity, team and published hours survive future edits',()=>{
  assert.match(read('src/content/Header.html'),/powergym\/logo\.svg/);
  const hours=load(read('src/content/Timetable.html'));
  assert.equal(hours('.mptt-shortcode-table').length,1);
- assert.equal(hours('.mptt-shortcode-table tbody tr').first().text().match(/5:30 AM/g)?.length,6);
- assert.match(hours('.mptt-shortcode-table tbody tr').first().text(),/12:00 PM/);
+ // The gym is open 24/7; the timetable lists the gym floor first, then every program the gym runs.
+ assert.equal(hours('.mptt-shortcode-table tbody tr').first().text().match(/OPEN 24\/7/g)?.length,7);
+ assert.deepEqual(hours('.mptt-shortcode-table tbody td.mptt-shortcode-hours').map((_,el)=>hours(el).text().trim()).get(),
+  ['GYM FLOOR','CARDIO','HIIT','AEROBICS','BOXING','PERSONAL TRAINING','REHABILITATION TRAINING','ZUMBA']);
+ assert.match(hours.root().text(),/Open 24 hours a day, 7 days a week/);
  assert.doesNotMatch(load(read('src/content/Membership.html')).text(),/[$€£]|30%/);
  const hero=load(read('src/content/Hero.html'));
  assert.equal(hero('img[src*="hero-athlete"]').length,0);

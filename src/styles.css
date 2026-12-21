@@ -178,11 +178,24 @@ html{scroll-padding-top:90px}body{margin:0;background:#110e10;color:#9a9a9a}#roo
  #root .elementor-element.elementor-element-26a28ac .pxl-item-text--svg-stroke{font-size:90px}
 }
 
+/* Timetable row labels wrap onto two lines ("PERSONAL TRAINING", "REHABILITATION TRAINING"); the theme kept them on one line and clipped them. */
+#timetable .mptt-shortcode-wrapper .mptt-shortcode-table td.mptt-shortcode-hours{white-space:normal;line-height:1.45}
+
+/* Timetable on wide screens: equal day columns too (auto widths squeezed some days and cut "BY APPOINTMENT"). */
+@media(min-width:1200px){
+ #timetable .mptt-shortcode-wrapper .mptt-shortcode-table{table-layout:fixed}
+ #timetable .mptt-shortcode-wrapper .mptt-shortcode-table th:first-child,#timetable .mptt-shortcode-wrapper .mptt-shortcode-table td.mptt-shortcode-hours{width:160px}
+}
+
 /* Up to 1199px: timetable swipes sideways with equal day columns wide enough for every cell,
    and the row labels stay pinned while swiping. */
 @media(max-width:1199px){
- #timetable .mptt-shortcode-wrapper .mptt-shortcode-table{width:100%;min-width:900px;table-layout:fixed}
- #timetable .mptt-shortcode-wrapper .mptt-shortcode-table th:first-child,#timetable .mptt-shortcode-wrapper .mptt-shortcode-table td.mptt-shortcode-hours{width:116px;position:sticky;left:0;z-index:2;background:#110e10}
+ #timetable .mptt-shortcode-wrapper .mptt-shortcode-table{width:100%;min-width:980px;table-layout:fixed}
+ /* 140px labels + seven 120px days; 13px titles keep "BY APPOINTMENT" inside its cell. */
+ #timetable .mptt-shortcode-wrapper .mptt-shortcode-table tbody .mptt-event-container .event-title{font-size:13px}
+ #timetable .mptt-shortcode-wrapper .mptt-shortcode-table th:first-child,#timetable .mptt-shortcode-wrapper .mptt-shortcode-table td.mptt-shortcode-hours{width:140px;position:sticky;left:0;z-index:2;background:#110e10}
+ /* "REHABILITATION" is the longest single word in the labels; 12px keeps it inside the pinned column. */
+ #timetable .mptt-shortcode-wrapper .mptt-shortcode-table td.mptt-shortcode-hours{font-size:12px}
  #timetable .mptt-shortcode-wrapper .mptt-shortcode-table tbody .mptt-event-container .event-user{font-size:14px}
 }
 
