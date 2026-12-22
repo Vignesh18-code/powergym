@@ -29,8 +29,8 @@ export const GYM = {
   equipment: 'world-class Hoist strength machines, free weights, cardio stations, and a functional training zone with kettlebells, TRX and battle ropes',
   founder: 'Dr Jaison Paulson (lifestyle and fitness)',
   trainers: ['Nithin (fitness trainer)', 'Bijesh (fitness trainer)', 'Raj (fitness trainer)'],
-  programs: ['Cardio', 'HIIT', 'Aerobics', 'Boxing', 'Personal training', 'Rehabilitation training', 'Zumba',
-    'Group workouts', 'Muscle building', 'Functional training', 'Weight loss training', 'Body stretching', 'Nutrition coaching'],
+  programs: ['Cardio', 'HIIT', 'Aerobics', 'Boxing', 'Personal training', 'Rehabilitation training', 'Zumba', 'Group classes',
+    'Muscle building', 'Functional training', 'Weight loss training', 'Body stretching', 'Nutrition coaching'],
   memberships: ['Gym access (strength and cardio equipment, free weights and training space)', 'Coaching (personal training and guidance on exercise technique)', 'Monthly and yearly options'],
 };
 
@@ -41,6 +41,7 @@ export const SCHEDULE = [
   'Aerobics: Tue, Thu 7:00 AM; Sat 10:00 AM',
   'Boxing: Mon, Wed, Fri 7:00 PM',
   'Zumba: Tue, Thu 7:00 PM; Sun 6:00 PM',
+  'Group classes (HIIT, Aerobics, Boxing, Zumba): at least one every day',
   'Personal training: by appointment, every day',
   'Rehabilitation training: by appointment, Mon to Sat',
 ];

@@ -30,7 +30,7 @@ Vite serves http://127.0.0.1:5173. `npm run build` produces the static site in `
 
 Content and branding come from https://powergymuae.com/ and its About, Team, Classes and Contact pages. Dr Jaison Paulson appears in the original team-card design. Portraits, the original Power Gym logo and gym photography are stored in `public/assets/powergym/`; the asset manifest records their source URLs. Decorative hero and cutout imagery remain in their original frames.
 
-Membership cards use enquiries instead of invented prices. The timetable shows the gym as open 24/7 and lists its programs (cardio, HIIT, aerobics, boxing, personal training, rehabilitation training, Zumba); the class times in `src/content/Timetable.html` are a starter schedule for the gym to confirm. Update `Membership.html` and `Timetable.html` when confirmed prices and sessions are available. The onboarding section replaces outdated demo events. Articles link to the existing Power Gym site. The mobile menu search searches this homepage locally.
+Membership cards use enquiries instead of invented prices. The timetable shows the gym as open 24/7 and lists its programs (cardio, HIIT, aerobics, boxing, personal training, rehabilitation training, Zumba and group classes); the class times in `src/content/Timetable.html` are a starter schedule for the gym to confirm. Update `Membership.html` and `Timetable.html` when confirmed prices and sessions are available. The onboarding section replaces outdated demo events. Articles link to the existing Power Gym site. The mobile menu search searches this homepage locally.
 
 See [the content migration audit](docs/powergym-content-audit.md) for verification and remaining content decisions.
 

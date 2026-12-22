@@ -12,7 +12,7 @@ const INTENTS = [
   },
   {
     test: /class|schedule|timetable|zumba|hiit|aerobic|boxing|cardio|group|session|workout|yoga|kickbox|حصص|جدول|زومبا|ملاكمة/i,
-    reply: () => `Our programs: **${GYM.programs.slice(0, 7).join(', ')}**.\n${SCHEDULE.map(line => `- ${line}`).join('\n')}\nTimes can change, so confirm on WhatsApp: ${whatsappLink('Hi Power Gym! Can you share the class schedule?')}`,
+    reply: () => `Our programs: **${GYM.programs.slice(0, 8).join(', ')}**.\n${SCHEDULE.map(line => `- ${line}`).join('\n')}\nTimes can change, so confirm on WhatsApp: ${whatsappLink('Hi Power Gym! Can you share the class schedule?')}`,
   },
   {
     test: /open|hour|timing|time|close|24\s*\/?\s*7|24 hours|night|morning|weekend|holiday|friday|sunday|ramadan|دوام|ساعات|مفتوح/i,
